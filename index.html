@@ -5,14 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TEMIRA | Joyería Plata 925</title>
     
-    <!-- Firebase Auth -->
+    <!-- Firebase -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
     
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
     <style>
-        /* ========== TODOS LOS ESTILOS (SIN CAMBIOS) ========== */
         :root {
             --pink-50: #fef1f5; --pink-100: #fde4ec; --pink-200: #fbcfe0; --pink-300: #f9a8c9;
             --pink-400: #f472b6; --pink-500: #ec4899; --pink-600: #db2777; --pink-deep: #be185d;
@@ -85,7 +84,10 @@
         .filter-btn.active { background: var(--dark); border-color: var(--dark); color: var(--white); box-shadow: 0 4px 16px rgba(61,34,51,0.2); }
         .filter-btn.ofertas-btn { background: linear-gradient(135deg, var(--pink-600), var(--pink-deep)); color: white; border: none; font-weight: 600; box-shadow: 0 4px 15px rgba(225,29,72,0.3); animation: pulseOferta 2s infinite; }
         .filter-btn.ofertas-btn:hover { transform: scale(1.05); }
+        .filter-btn.rebajas-btn { background: linear-gradient(135deg, #dc2626, #991b1b); color: white; border: none; font-weight: 600; box-shadow: 0 4px 15px rgba(220,38,38,0.3); animation: pulseRebaja 2s infinite; }
+        .filter-btn.rebajas-btn:hover { transform: scale(1.05); }
         @keyframes pulseOferta { 0%, 100% { box-shadow: 0 4px 15px rgba(225,29,72,0.3); } 50% { box-shadow: 0 4px 25px rgba(225,29,72,0.6); } }
+        @keyframes pulseRebaja { 0%, 100% { box-shadow: 0 4px 15px rgba(220,38,38,0.3); } 50% { box-shadow: 0 4px 25px rgba(220,38,38,0.6); } }
         .search-wrap { position: relative; width: 250px; }
         .search-wrap input { width: 100%; padding: 10px 18px 10px 40px; border: 1px solid var(--border); background: var(--white); border-radius: var(--radius-pill); outline: none; font-family: 'Montserrat', sans-serif; font-size: 0.78rem; color: var(--dark); transition: var(--transition); }
         .search-wrap input:focus { border-color: var(--pink-300); box-shadow: 0 0 0 3px rgba(244,114,182,0.08); }
@@ -109,16 +111,27 @@
 
         .badge-mini-oferta { position: absolute; top: 14px; right: 14px; z-index: 5; background: #e11d48; color: white; width: 32px; height: 32px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-size: 1rem; box-shadow: 0 4px 10px rgba(225,29,72,0.3); }
         .is-oferta .badge-mini-oferta { display: flex; }
+        .badge-mini-rebaja { position: absolute; top: 14px; right: 50px; z-index: 5; background: #dc2626; color: white; width: 32px; height: 32px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; box-shadow: 0 4px 10px rgba(220,38,38,0.3); }
+        .is-rebaja .badge-mini-rebaja { display: flex; }
         
         .card-info { padding: 24px 20px; }
         .card-info h3 { font-family: 'Playfair Display', serif; font-size: 1rem; margin: 0 0 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--dark); }
         .card-info .desc { font-size: 0.72rem; margin: 0 0 16px; color: var(--muted); font-weight: 300; }
         .price { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; display: block; color: var(--pink-600); }
         .offer-full-text { display: none; font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 700; color: #e11d48; text-transform: uppercase; letter-spacing: 1px; margin-top: 5px; }
+        .rebaja-text { display: none; margin-top: 8px; }
+        .rebaja-text .antes { font-size: 0.8rem; color: var(--muted); text-decoration: line-through; display: block; }
+        .rebaja-text .ahora { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: #dc2626; display: block; }
 
         .grid-view-ofertas .offer-full-text { display: block; }
         .grid-view-ofertas .badge-mini-oferta { display: none !important; }
         .grid-view-ofertas .price { display: none !important; }
+
+        .grid-view-rebajas .rebaja-text { display: block; }
+        .grid-view-rebajas .price { display: none !important; }
+        .grid-view-rebajas .badge-mini-rebaja { display: none !important; }
+        .grid-view-rebajas .badge-mini-oferta { display: none !important; }
+        .grid-view-rebajas .offer-full-text { display: none !important; }
 
         .is-agotado .card-img img { filter: grayscale(80%) brightness(0.85); }
         .is-agotado .card-img::after { content: 'AGOTADO'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(61,34,51,0.9); color: white; padding: 10px 30px; font-family: 'Montserrat', sans-serif; font-weight: 600; letter-spacing: 5px; font-size: 0.7rem; z-index: 10; }
@@ -258,6 +271,7 @@
         <div class="categories">
             <button class="filter-btn active" onclick="filterSelection('all')">Todo</button>
             <button class="filter-btn ofertas-btn" onclick="filterSelection('ofertas')">Ofertas</button>
+            <button class="filter-btn rebajas-btn" onclick="filterSelection('rebajas')">Rebajas</button>
             <button class="filter-btn" onclick="filterSelection('aretes')">Aretes</button>
             <button class="filter-btn" onclick="filterSelection('dijes')">Dijes</button>
             <button class="filter-btn" onclick="filterSelection('cadenas')">Cadenas</button>
@@ -344,9 +358,6 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // ✅ CORREGIDO: NO iniciamos sesión anónima automáticamente
-    // Se hará solo al enviar una reseña
-
     let searchTimeout;
     let productos = [];
 
@@ -416,13 +427,21 @@
             card.setAttribute('data-id', product.id);
             if (product.agotado) card.classList.add('is-agotado');
             if (product.oferta && product.oferta.trim() !== '') card.classList.add('is-oferta');
+            if (product.rebaja && product.rebaja.trim() !== '') card.classList.add('is-rebaja');
 
-            const precioHTML = product.precio ? `<span class="price">${escapeHtml(product.precio)}</span>` : '<span class="price" style="font-size:0.8rem;color:var(--muted)">Consultar</span>';
+            let precioHTML = '';
+            if (product.rebaja && product.rebaja.trim() !== '') {
+                precioHTML = `<span class="price" style="text-decoration:line-through;color:var(--muted);font-size:1rem;">${escapeHtml(product.precio)}</span>
+                <div class="rebaja-text"><span class="antes">Antes: ${escapeHtml(product.precio)}</span><span class="ahora">Ahora: ${escapeHtml(product.rebaja)}</span></div>`;
+            } else {
+                precioHTML = product.precio ? `<span class="price">${escapeHtml(product.precio)}</span>` : '<span class="price" style="font-size:0.8rem;color:var(--muted)">Consultar</span>';
+            }
             const ofertaTextHTML = product.oferta && product.oferta.trim() !== '' ? `<span class="offer-full-text">${escapeHtml(product.oferta)}</span>` : '';
 
             card.innerHTML = `
                 <div class="card-img" onclick="openLightbox('${escapeHtml(product.imagen)}','${escapeHtml(product.nombre)}')">
                     <span class="badge-mini-oferta">🔥</span>
+                    <span class="badge-mini-rebaja">%</span>
                     <img src="${escapeHtml(product.imagen)}" alt="${escapeHtml(product.nombre)}" loading="lazy" onerror="handleImgError(this)">
                     ${!product.agotado ? `<div class="card-overlay"><a href="https://wa.me/50231073256?text=¡Hola! Me interesa ${encodeURIComponent(product.mensaje || product.nombre)}" target="_blank" class="overlay-btn" onclick="event.stopPropagation()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Consultar</a></div>` : ''}
                 </div>
@@ -490,13 +509,17 @@
         grid.classList.add('grid-fading');
         setTimeout(() => {
             const x = document.getElementsByClassName('card');
-            grid.classList.remove('grid-view-ofertas');
+            grid.classList.remove('grid-view-ofertas', 'grid-view-rebajas');
             for (let i = 0; i < x.length; i++) {
                 x[i].style.display = 'none';
                 if (c === 'all') { x[i].style.display = 'block'; }
                 else if (c === 'ofertas') { 
                     if (x[i].classList.contains('is-oferta')) { x[i].style.display = 'block'; }
                     grid.classList.add('grid-view-ofertas');
+                }
+                else if (c === 'rebajas') { 
+                    if (x[i].classList.contains('is-rebaja')) { x[i].style.display = 'block'; }
+                    grid.classList.add('grid-view-rebajas');
                 }
                 else { if (x[i].className.indexOf(c) > -1) x[i].style.display = 'block'; }
             }
@@ -537,14 +560,12 @@
         carousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
     }
 
-    // ✅ CORREGIDO: Autenticación bajo demanda + validación cliente
     function submitReview(e) {
         e.preventDefault();
         const nombre = document.getElementById('reviewName').value.trim();
         const estrellas = parseInt(document.getElementById('reviewStars').value);
         const texto = document.getElementById('reviewText').value.trim();
 
-        // Validación en cliente (doble capa de seguridad)
         if (!nombre || nombre.length > 50) {
             alert('El nombre debe tener entre 1 y 50 caracteres.');
             return;
@@ -558,7 +579,6 @@
             return;
         }
 
-        // ✅ Autenticación SOLO cuando se necesita
         firebase.auth().signInAnonymously()
             .then(() => {
                 return db.ref('resenas').push({
@@ -573,7 +593,6 @@
                 document.getElementById('reviewName').value = '';
                 document.getElementById('reviewStars').value = '5';
                 document.getElementById('reviewText').value = '';
-                // ✅ Cerramos sesión para liberar recursos
                 return firebase.auth().signOut();
             })
             .catch(err => {
