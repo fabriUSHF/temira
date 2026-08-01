@@ -688,6 +688,18 @@
             return true;
         });
 
+        // ✅ NUEVO: Ordenar productos: disponibles primero (más recientes arriba), agotados al final
+        filtered.sort(function(a, b) {
+            // 1. Los NO agotados primero, los agotados al final
+            if (a.agotado && !b.agotado) return 1;   // a va después de b
+            if (!a.agotado && b.agotado) return -1;  // a va antes de b
+
+            // 2. Si ambos están en el mismo grupo, el más reciente primero
+            var fechaA = a.fechaCreacion || 0;
+            var fechaB = b.fechaCreacion || 0;
+            return fechaB - fechaA;
+        });
+
         renderFilteredProducts(filtered);
     }
 
