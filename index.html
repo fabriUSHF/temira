@@ -2,8 +2,15 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TEMIRA | Joyería Plata 925</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#3d2233">
+    <link rel="icon" type="image/x-icon" href="temira.ico">
+    <meta name="description" content="TEMIRA — Joyería en Plata 925. Descubre nuestra colección de piezas y realiza tu pedido por WhatsApp.">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="TEMIRA | Joyería Plata 925">
+    <meta property="og:description" content="Joyería en Plata 925 — piezas para destacar tu esencia.">
+    <meta property="og:type" content="website">
+    <title>TEMIRA | Joyería en Plata 925</title>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
@@ -291,38 +298,554 @@
             .price-antes { font-size: 0.7rem; }
             .filter-dropdown-btn { font-size: 0.58rem !important; padding: 6px 12px !important; }
         }
+
+        /* =========================================================
+           TEMIRA — Mejora visual / UX v2
+           ========================================================= */
+        :root {
+            --max-content: 1240px;
+            --focus: rgba(236,72,153,.28);
+        }
+
+        ::selection { background: var(--pink-300); color: var(--dark); }
+        :focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 3px;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 0%, rgba(249,168,201,.16), transparent 28%),
+                radial-gradient(circle at 90% 12%, rgba(236,72,153,.08), transparent 25%),
+                var(--bg);
+        }
+
+        .navbar {
+            padding-top: max(18px, env(safe-area-inset-top));
+            padding-left: max(40px, env(safe-area-inset-left));
+            padding-right: max(40px, env(safe-area-inset-right));
+        }
+
+        .nav-logo {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+        .nav-logo-icon {
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            display: block;
+            object-fit: contain;
+            border-radius: 7px;
+        }
+        .nav-logo-text {
+            display: inline-block;
+        }
+
+        .hero {
+            min-height: min(88vh, 820px);
+            isolation: isolate;
+        }
+        .hero::before {
+            background:
+                linear-gradient(120deg, rgba(254,241,245,.94), rgba(253,228,236,.68) 48%, rgba(251,207,224,.88)),
+                radial-gradient(circle at 50% 30%, rgba(255,255,255,.35), transparent 45%);
+        }
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 120px;
+            background: linear-gradient(to bottom, transparent, var(--bg));
+            z-index: 1;
+            pointer-events: none;
+        }
+        .hero-content { max-width: 900px; }
+        .hero h1 {
+            text-shadow: 0 10px 35px rgba(61,34,51,.08);
+        }
+        .hero-sub {
+            font-weight: 500;
+            color: var(--dark-mid);
+        }
+        .hero-cta {
+            box-shadow: 0 12px 30px rgba(61,34,51,.16);
+        }
+
+        .trust-section {
+            position: relative;
+            z-index: 3;
+            box-shadow: 0 10px 40px rgba(61,34,51,.04);
+        }
+        .trust-item {
+            border-radius: var(--radius);
+        }
+
+        .main-container {
+            max-width: var(--max-content);
+        }
+
+        .controls-bar {
+            position: sticky;
+            top: 76px;
+            z-index: 30;
+            padding: 12px;
+            margin-left: -12px;
+            margin-right: -12px;
+            border: 1px solid rgba(236,72,153,.09);
+            border-radius: 18px;
+            background: rgba(254,241,245,.82);
+            backdrop-filter: blur(16px);
+        }
+
+        .grid {
+            align-items: stretch;
+        }
+        .card {
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+        }
+        .card-img {
+            flex: 0 0 auto;
+        }
+        .card-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        .card-info .desc {
+            min-height: 2.4em;
+        }
+
+        .card-cart-btn {
+            backdrop-filter: blur(8px);
+        }
+
+        .toast-container {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            z-index: 10000;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: min(420px, calc(100vw - 32px));
+            pointer-events: none;
+        }
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 16px;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 14px;
+            background: rgba(61,34,51,.94);
+            color: #fff;
+            box-shadow: 0 15px 40px rgba(61,34,51,.25);
+            font-size: .78rem;
+            line-height: 1.35;
+            animation: toastIn .35s ease both;
+        }
+        .toast.success::before { content: "✓"; color: #6ee7b7; font-weight: 800; }
+        .toast.error::before { content: "!"; color: #fda4af; font-weight: 800; }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(12px) scale(.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .empty-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 65px 25px;
+            border: 1px dashed var(--pink-200);
+            border-radius: var(--radius);
+            background: rgba(255,255,255,.65);
+        }
+        .empty-products strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            margin-bottom: 7px;
+        }
+
+        .cart-panel {
+            max-width: min(430px, 94vw);
+        }
+        .cart-item {
+            transition: background .25s ease;
+            border-radius: 12px;
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+        .cart-item:hover { background: var(--pink-50); }
+        .cart-qty button:active,
+        .card-cart-btn:active,
+        .hero-cta:active { transform: scale(.96); }
+
+        .btn-wa-order:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .testimonials-carousel {
+            scroll-behavior: smooth;
+            overscroll-behavior-x: contain;
+        }
+
+        .review-form-container {
+            box-shadow: var(--shadow-md);
+        }
+
+        .back-to-top {
+            bottom: max(28px, env(safe-area-inset-bottom));
+            right: max(28px, env(safe-area-inset-right));
+        }
+
+        .float-buttons {
+            bottom: max(28px, env(safe-area-inset-bottom));
+            left: max(28px, env(safe-area-inset-left));
+        }
+
+        .loading-products {
+            grid-column: 1/-1;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+        .skeleton-card {
+            height: 360px;
+            border-radius: var(--radius);
+            background: linear-gradient(90deg, var(--pink-50) 25%, var(--pink-100) 37%, var(--pink-50) 63%);
+            background-size: 400% 100%;
+            animation: shimmer 1.4s ease infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+
+        @media (max-width: 768px) {
+            .controls-bar {
+                top: 61px;
+                padding: 10px;
+                border-radius: 14px;
+            }
+            .categories-main {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 3px;
+                scrollbar-width: none;
+            }
+            .categories-main::-webkit-scrollbar { display: none; }
+            .filter-btn { flex: 0 0 auto; }
+            .search-wrap { order: -1; }
+            .hero {
+                min-height: 78vh;
+                background-position: 60% center;
+            }
+            .nav-logo-icon {
+                width: 27px;
+                height: 27px;
+                flex-basis: 27px;
+            }
+            .nav-logo {
+                gap: 7px;
+                letter-spacing: 6px;
+            }
+            .hero h1 {
+                font-size: clamp(2.8rem, 15vw, 5rem);
+                letter-spacing: 7px;
+            }
+            .hero-sub {
+                letter-spacing: 3px;
+                font-size: .68rem;
+            }
+            .hero-cta { padding: 14px 28px; }
+            .main-container { padding-top: 58px; }
+            .toast-container { bottom: 88px; }
+        }
+
+
+        /* =========================================================
+           TEMIRA — Responsive móvil FIX
+           Evita desbordes y adapta catálogo, búsqueda y navegación
+           desde teléfonos pequeños (320px+) hasta tablets.
+           ========================================================= */
+        html, body { width: 100%; max-width: 100%; }
+        body { overflow-x: hidden; }
+        .navbar, .main-container, .controls-bar, .categories-main,
+        .search-wrap, .filters-dropdown, .filters-grid { min-width: 0; }
+        .search-wrap { max-width: 100%; }
+        .search-wrap input { max-width: 100%; min-width: 0; }
+
+        @media (max-width: 768px) {
+            /* Header */
+            .navbar {
+                width: 100%;
+                min-height: 62px;
+                padding: 12px 16px;
+                gap: 10px;
+            }
+            .navbar.scrolled { padding: 10px 16px; }
+            .nav-logo {
+                min-width: 0;
+                max-width: calc(100% - 82px);
+                font-size: 1.25rem !important;
+                letter-spacing: 5px !important;
+                gap: 6px;
+                white-space: nowrap;
+                overflow: hidden;
+            }
+            .nav-logo-icon {
+                width: 26px;
+                height: 26px;
+                flex: 0 0 26px;
+            }
+            .nav-logo-text {
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .nav-icons { flex: 0 0 auto; gap: 7px; }
+            .cart-icon-btn { padding: 7px; }
+            .cart-icon-btn svg { width: 21px; height: 21px; }
+            .hamburger { padding: 7px; }
+
+            /* Hero */
+            .hero {
+                width: 100%;
+                min-height: 76svh;
+                min-height: 76vh;
+            }
+            .hero-content {
+                width: 100%;
+                max-width: 100%;
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+            .hero h1 {
+                max-width: 100%;
+                font-size: clamp(2.45rem, 14vw, 4.2rem);
+                letter-spacing: clamp(4px, 2.5vw, 8px);
+                overflow-wrap: anywhere;
+            }
+            .hero-sub {
+                max-width: 100%;
+                padding: 0 8px;
+                letter-spacing: 2.2px;
+                line-height: 1.6;
+            }
+            .hero-cta { max-width: calc(100vw - 40px); }
+
+            /* Catálogo / barra de búsqueda */
+            .main-container {
+                width: 100%;
+                max-width: 100%;
+                padding: 56px 14px 70px;
+                overflow: visible;
+            }
+            .section-header { width: 100%; }
+            .controls-bar {
+                width: 100%;
+                max-width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+                padding: 10px;
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                position: sticky;
+                top: 60px;
+                border-radius: 14px;
+                overflow: visible;
+            }
+            .categories-main {
+                width: 100%;
+                max-width: 100%;
+                display: flex;
+                flex-wrap: nowrap;
+                align-items: center;
+                gap: 5px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                padding: 2px 1px 5px;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .categories-main::-webkit-scrollbar { display: none; }
+            .categories-main .filter-btn {
+                flex: 0 0 auto;
+                white-space: nowrap;
+                padding: 8px 13px;
+                font-size: .62rem;
+                letter-spacing: 1px;
+            }
+            .search-wrap {
+                order: -1;
+                width: 100%;
+                max-width: 100%;
+                flex: 0 0 auto;
+                height: 46px;
+            }
+            .search-wrap input {
+                display: block;
+                width: 100%;
+                height: 46px;
+                padding: 10px 14px 10px 40px;
+                font-size: 16px; /* evita zoom automático en iPhone */
+                line-height: 24px;
+            }
+            .search-wrap svg {
+                left: 14px;
+                width: 17px;
+                height: 17px;
+            }
+            .filters-dropdown { width: 100%; max-width: 100%; }
+            .filters-grid {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 7px;
+                padding: 12px 0 9px;
+            }
+            .filters-grid .filter-btn {
+                width: 100%;
+                min-width: 0;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .active-filter-label {
+                max-width: 100%;
+                overflow: hidden;
+            }
+            .active-filter-label span {
+                min-width: 0;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            /* Productos */
+            .grid {
+                width: 100%;
+                max-width: 100%;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+            .card { min-width: 0; width: 100%; }
+            .card-img { width: 100%; }
+            .card-img img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+            .card-info { min-width: 0; padding: 13px 11px; }
+            .card-info h3,
+            .card-info .desc {
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+            .card-info h3 { font-size: .72rem; line-height: 1.35; }
+            .card-info .desc { font-size: .66rem; line-height: 1.45; }
+            .price, .price-rebaja { font-size: 1rem; }
+
+            /* Reseñas */
+            .testimonials-section { padding: 60px 14px; }
+            .testimonials-carousel-container { width: 100%; max-width: 100%; }
+            .testimonial-card { flex-basis: min(260px, calc(100vw - 70px)); }
+            .review-form-container { width: 100%; max-width: 100%; padding: 25px 16px; }
+
+            /* Footer */
+            .footer-premium { padding-left: 16px; padding-right: 16px; }
+            .footer-grid, .footer-bottom { width: 100%; max-width: 100%; }
+
+            /* Botones flotantes: nunca salen de la pantalla */
+            .float-buttons {
+                left: 14px;
+                bottom: max(14px, env(safe-area-inset-bottom));
+            }
+            .back-to-top {
+                right: 14px;
+                bottom: max(14px, env(safe-area-inset-bottom));
+            }
+            .toast-container {
+                width: calc(100vw - 28px);
+                max-width: 420px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .navbar { padding-left: 12px; padding-right: 12px; }
+            .nav-logo {
+                font-size: 1.08rem !important;
+                letter-spacing: 3.5px !important;
+                max-width: calc(100% - 76px);
+            }
+            .nav-logo-icon { width: 23px; height: 23px; flex-basis: 23px; }
+            .nav-icons { gap: 2px; }
+            .main-container { padding-left: 10px; padding-right: 10px; }
+            .controls-bar { padding: 8px; }
+            .categories-main .filter-btn { padding-left: 11px; padding-right: 11px; }
+            .grid { gap: 10px; }
+            .card-info { padding-left: 9px; padding-right: 9px; }
+            .hero h1 { letter-spacing: 3px; }
+        }
+
+        @media (max-width: 340px) {
+            .nav-logo { font-size: 1rem !important; letter-spacing: 2.5px !important; }
+            .nav-logo-icon { width: 21px; height: 21px; flex-basis: 21px; }
+            .hero h1 { font-size: 2.35rem; }
+            .grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+
     </style>
 </head>
 <body>
+<div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
 <div class="preloader" id="preloader"><div class="preloader-brand">TEMIRA</div><div class="loader-bar"></div></div>
 
 <nav class="navbar" id="navbar">
-    <a href="#" class="nav-logo">TEMIRA</a>
+    <a href="#" class="nav-logo" aria-label="TEMIRA - Inicio"><img class="nav-logo-icon" src="temira.ico" alt="Icono TEMIRA"><span class="nav-logo-text">TEMIRA</span></a>
     <div class="nav-links">
-        <a href="#">Inicio</a><a href="#productos">Colección</a><a href="#testimonios">Reseñas</a><a href="https://wa.me/50231073256" target="_blank">Contacto</a>
+        <a href="#">Inicio</a><a href="#productos">Colección</a><a href="#testimonios">Reseñas</a><a href="https://wa.me/50231073256" target="_blank" rel="noopener noreferrer">Contacto</a>
     </div>
     <div class="nav-icons">
         <button class="cart-icon-btn" onclick="toggleCart()" aria-label="Carrito de compras">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
             <span class="cart-counter" id="cartCounter">0</span>
         </button>
-        <button class="hamburger" onclick="toggleMobileMenu()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+        <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Abrir menú" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
     </div>
 </nav>
 
 <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
 <div class="mobile-menu" id="mobileMenu">
-    <button class="mobile-close" onclick="toggleMobileMenu()">&times;</button>
+    <button class="mobile-close" onclick="toggleMobileMenu()" aria-label="Cerrar menú">&times;</button>
     <a href="#" onclick="toggleMobileMenu();toggleCart()">🛒 Mi Carrito</a>
-    <a href="#" onclick="toggleMobileMenu()">Inicio</a><a href="#productos" onclick="toggleMobileMenu()">Colección</a><a href="#testimonios" onclick="toggleMobileMenu()">Reseñas</a><a href="https://wa.me/50231073256" target="_blank" onclick="toggleMobileMenu()">Contacto</a>
+    <a href="#" onclick="toggleMobileMenu()">Inicio</a><a href="#productos" onclick="toggleMobileMenu()">Colección</a><a href="#testimonios" onclick="toggleMobileMenu()">Reseñas</a><a href="https://wa.me/50231073256" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()">Contacto</a>
 </div>
 
 <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
 <div class="cart-panel" id="cartPanel">
     <div class="cart-header">
         <h3>Mi Carrito</h3>
-        <button class="cart-close" onclick="toggleCart()">&times;</button>
+        <button class="cart-close" onclick="toggleCart()" aria-label="Cerrar carrito">&times;</button>
     </div>
     <div class="cart-items" id="cartItems"></div>
     <div class="cart-footer" id="cartFooter" style="display:none;">
@@ -369,7 +892,7 @@
         </div>
         <div class="search-wrap">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Buscar modelo...">
+            <input type="search" id="searchInput" oninput="debouncedApplyFilters()" autocomplete="off" spellcheck="false" placeholder="Buscar modelo..." aria-label="Buscar modelo">
         </div>
     </div>
     <div class="filters-dropdown" id="filtersDropdown">
@@ -385,7 +908,11 @@
         <button onclick="filterSelection('all')" title="Quitar filtro">&times;</button>
     </div>
     <div class="products-counter" id="productsCounter"></div>
-    <div class="grid" id="productsGrid"></div>
+    <div class="grid" id="productsGrid">
+        <div class="loading-products" aria-label="Cargando productos">
+            <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+        </div>
+    </div>
 </section>
 
 <section id="testimonios" class="testimonials-section reveal">
@@ -417,27 +944,27 @@
         <div class="footer-col">
             <h3>TEMIRA</h3><p>Joyería artesanal en Plata 925. Diseños exclusivos para mujeres auténticas.</p>
             <div class="footer-socials">
-                <a href="https://wa.me/50231073256" target="_blank" class="footer-social-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-                <a href="https://www.instagram.com/temira_plata?igsh=d2VxMm50ODE1M2Iy" target="_blank" class="footer-social-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-                <a href="https://www.tiktok.com/@temiraplata?_r=1&_t=ZS-97p1UtYFvID" target="_blank" class="footer-social-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
-                <a href="https://www.facebook.com/share/1cYbxuC8rR/" target="_blank" class="footer-social-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+                <a href="https://wa.me/50231073256" target="_blank" rel="noopener noreferrer" class="footer-social-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+                <a href="https://www.instagram.com/temira_plata?igsh=d2VxMm50ODE1M2Iy" target="_blank" rel="noopener noreferrer" class="footer-social-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                <a href="https://www.tiktok.com/@temiraplata?_r=1&_t=ZS-97p1UtYFvID" target="_blank" rel="noopener noreferrer" class="footer-social-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+                <a href="https://www.facebook.com/share/1cYbxuC8rR/" target="_blank" rel="noopener noreferrer" class="footer-social-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
             </div>
         </div>
-        <div class="footer-col"><h3>Navegación</h3><a href="#">Inicio</a><a href="#productos">Colección</a><a href="#testimonios">Reseñas</a><a href="https://wa.me/50231073256" target="_blank">Contacto</a></div>
+        <div class="footer-col"><h3>Navegación</h3><a href="#">Inicio</a><a href="#productos">Colección</a><a href="#testimonios">Reseñas</a><a href="https://wa.me/50231073256" target="_blank" rel="noopener noreferrer">Contacto</a></div>
         <div class="footer-col"><h3>Categorías</h3><a href="#productos" onclick="filterSelection('aretes')">Aretes</a><a href="#productos" onclick="filterSelection('dijes')">Dijes</a><a href="#productos" onclick="filterSelection('cadenas')">Cadenas</a><a href="#productos" onclick="filterSelection('anillos')">Anillos</a><a href="#productos" onclick="filterSelection('pulceras')">Pulseras</a><a href="#productos" onclick="filterSelection('juegos')">Juegos</a></div>
         <div class="footer-col"><h3>Contacto</h3><p>WhatsApp: +502 3107 3256</p><p>Atención: Lunes a Sábado</p><p>Guatemala, Centroamérica</p></div>
     </div>
-    <div class="footer-bottom"><p>© 2026 TEMIRA Joyería. Todos los derechos reservados.</p><div class="payment-icons"><span>TRANSFERENCIA</span><span>PAGO CONTRA ENTREGA</span></div></div>
+    <div class="footer-bottom"><p>© <span id="currentYear">2026</span> TEMIRA Joyería. Todos los derechos reservados.</p><div class="payment-icons"><span>TRANSFERENCIA</span><span>PAGO CONTRA ENTREGA</span></div></div>
 </footer>
 
 <div class="float-buttons">
     <div class="social-floats" id="socialFloats">
-        <a href="https://wa.me/50231073256?text=¡Hola!%20Vengo%20de%20TEMIRA%20Joyería" target="_blank" class="float-btn wa-float"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><div class="float-tooltip">WhatsApp</div></a>
-        <a href="https://www.instagram.com/temira_plata?igsh=d2VxMm50ODE1M2Iy" target="_blank" class="float-btn insta-float"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><div class="float-tooltip">Instagram</div></a>
-        <a href="https://www.tiktok.com/@temiraplata?_r=1&_t=ZS-97p1UtYFvID" target="_blank" class="float-btn tiktok-float"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><div class="float-tooltip">TikTok</div></a>
-        <a href="https://www.facebook.com/share/1cYbxuC8rR/" target="_blank" class="float-btn fb-float"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><div class="float-tooltip">Facebook</div></a>
+        <a href="https://wa.me/50231073256?text=¡Hola!%20Vengo%20de%20TEMIRA%20Joyería" target="_blank" rel="noopener noreferrer" class="float-btn wa-float"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><div class="float-tooltip">WhatsApp</div></a>
+        <a href="https://www.instagram.com/temira_plata?igsh=d2VxMm50ODE1M2Iy" target="_blank" rel="noopener noreferrer" class="float-btn insta-float"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><div class="float-tooltip">Instagram</div></a>
+        <a href="https://www.tiktok.com/@temiraplata?_r=1&_t=ZS-97p1UtYFvID" target="_blank" rel="noopener noreferrer" class="float-btn tiktok-float"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><div class="float-tooltip">TikTok</div></a>
+        <a href="https://www.facebook.com/share/1cYbxuC8rR/" target="_blank" rel="noopener noreferrer" class="float-btn fb-float"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg><div class="float-tooltip">Facebook</div></a>
     </div>
-    <button class="float-toggle-btn" id="floatToggle" onclick="toggleSocials()">
+    <button class="float-toggle-btn" id="floatToggle" onclick="toggleSocials()" aria-label="Mostrar redes sociales" aria-expanded="false">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
     </button>
 </div>
@@ -455,7 +982,11 @@
         messagingSenderId: "873760773069",
         appId: "1:873760773069:web:a11710639eb16ec163ea84"
     };
-    firebase.initializeApp(firebaseConfig);
+    try {
+        firebase.initializeApp(firebaseConfig);
+    } catch (error) {
+        console.error('Firebase no pudo inicializarse:', error);
+    }
     var db = firebase.database();
 
     var productos = [];
@@ -493,19 +1024,30 @@
     }, { passive: true });
 
     function toggleMobileMenu() {
-        document.getElementById('mobileMenu').classList.toggle('active');
-        document.getElementById('mobileOverlay').classList.toggle('active');
+        var menu = document.getElementById('mobileMenu');
+        var overlay = document.getElementById('mobileOverlay');
+        var hamburger = document.querySelector('.hamburger');
+        var open = !menu.classList.contains('active');
+        menu.classList.toggle('active', open);
+        overlay.classList.toggle('active', open);
+        if (hamburger) hamburger.setAttribute('aria-expanded', String(open));
+        if (open) document.body.style.overflow = 'hidden';
+        else if (!document.getElementById('cartPanel').classList.contains('active')) document.body.style.overflow = '';
     }
 
     function toggleSocials() {
-        document.getElementById('socialFloats').classList.toggle('active');
-        document.getElementById('floatToggle').classList.toggle('active');
+        var floats = document.getElementById('socialFloats');
+        var btn = document.getElementById('floatToggle');
+        var open = !floats.classList.contains('active');
+        floats.classList.toggle('active', open);
+        btn.classList.toggle('active', open);
+        btn.setAttribute('aria-expanded', String(open));
     }
 
     function openLightbox(src, alt) {
         document.getElementById('lightboxImg').src = src;
-        document.getElementById('lightboxImg').alt = alt;
-        document.getElementById('lightboxCaption').textContent = alt;
+        document.getElementById('lightboxImg').alt = alt || 'Producto TEMIRA';
+        document.getElementById('lightboxCaption').textContent = alt || 'TEMIRA';
         document.getElementById('lightbox').classList.add('active');
         document.body.style.overflow = 'hidden';
     }
@@ -515,7 +1057,13 @@
         document.body.style.overflow = '';
     }
 
-    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeLightbox();
+            if (document.getElementById('cartPanel').classList.contains('active')) toggleCart();
+            if (document.getElementById('mobileMenu').classList.contains('active')) toggleMobileMenu();
+        }
+    });
 
     function escapeHtml(str) {
         if (!str) return '';
@@ -553,6 +1101,36 @@
         img.parentElement.appendChild(el);
     }
 
+
+    function showToast(message, type) {
+        var container = document.getElementById('toastContainer');
+        if (!container) return;
+        var toast = document.createElement('div');
+        toast.className = 'toast ' + (type || 'success');
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(function() {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(8px)';
+            setTimeout(function() { toast.remove(); }, 250);
+        }, 2600);
+    }
+
+    function normalizarTexto(value) {
+        return String(value || '').toLocaleLowerCase('es').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+    }
+
+    function tienePrecioNumerico(precio) {
+        return parsePrice(precio) > 0;
+    }
+
+    function formatQ(value) {
+        return 'Q' + Number(value).toLocaleString('es-GT', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
     function loadProducts() {
         db.ref('tienda').on('value', function(snapshot) {
             var data = snapshot.val();
@@ -570,6 +1148,11 @@
                 }
             }
             applyFilters();
+        }, function(error) {
+            console.error('Error cargando productos:', error);
+            productos = [];
+            renderFilteredProducts([]);
+            showToast('No se pudo cargar el catálogo.', 'error');
         });
     }
 
@@ -645,6 +1228,11 @@
         applyFilters();
     }
 
+    function debouncedApplyFilters() {
+        clearTimeout(window.__temiraSearchTimer);
+        window.__temiraSearchTimer = setTimeout(applyFilters, 180);
+    }
+
     function applyFilters() {
         clearTimeout(filterTimeout);
         var grid = document.getElementById('productsGrid');
@@ -664,7 +1252,7 @@
             grid.classList.add('grid-view-ofertas');
         }
 
-        var searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+        var searchTerm = normalizarTexto(document.getElementById('searchInput').value.trim());
 
         var filtered = productos.filter(function(p) {
             if (currentFilter === 'ofertas') {
@@ -680,8 +1268,8 @@
             }
 
             if (searchTerm) {
-                var nombreMatch = p.nombre && p.nombre.toLowerCase().indexOf(searchTerm) !== -1;
-                var descMatch = p.descripcion && p.descripcion.toLowerCase().indexOf(searchTerm) !== -1;
+                var nombreMatch = p.nombre && normalizarTexto(p.nombre).indexOf(searchTerm) !== -1;
+                var descMatch = p.descripcion && normalizarTexto(p.descripcion).indexOf(searchTerm) !== -1;
                 if (!nombreMatch && !descMatch) return false;
             }
 
@@ -708,7 +1296,7 @@
         grid.innerHTML = '';
 
         if (filtered.length === 0) {
-            grid.innerHTML = '<p style="text-align:center;color:var(--muted);grid-column:1/-1;padding:40px;">No se encontraron productos con los filtros seleccionados.</p>';
+            grid.innerHTML = '<div class="empty-products"><strong>No encontramos esa pieza</strong><span style="color:var(--muted);font-size:.78rem;">Prueba con otro nombre, categoría o filtro.</span></div>';
             updateCounterFiltered(0);
             return;
         }
@@ -776,7 +1364,8 @@
             };
             cardImg.appendChild(cartBtn);
 
-            cardImg.onclick = function() {
+            cardImg.onclick = function(e) {
+                if (e.target.closest && e.target.closest('.card-cart-btn, .overlay-btn')) return;
                 openLightbox(product.imagen, product.nombre);
                 incrementarClick(product.id);
             };
@@ -849,10 +1438,16 @@
     }
 
     function toggleCart() {
-        document.getElementById('cartOverlay').classList.toggle('active');
-        document.getElementById('cartPanel').classList.toggle('active');
-        if (document.getElementById('cartPanel').classList.contains('active')) {
+        var panel = document.getElementById('cartPanel');
+        var overlay = document.getElementById('cartOverlay');
+        var open = !panel.classList.contains('active');
+        panel.classList.toggle('active', open);
+        overlay.classList.toggle('active', open);
+        if (open) {
             mostrarCarrito();
+            document.body.style.overflow = 'hidden';
+        } else if (!document.getElementById('mobileMenu').classList.contains('active')) {
+            document.body.style.overflow = '';
         }
     }
 
@@ -877,6 +1472,7 @@
 
         guardarCarrito();
         actualizarCarritoUI();
+        showToast(product.nombre + ' añadido al carrito', 'success');
 
         var btn = document.querySelector('.card-cart-btn[data-product-id="' + productId + '"]');
         if (btn) {
@@ -968,7 +1564,8 @@
             container.appendChild(div);
         });
 
-        document.getElementById('cartTotalPrice').textContent = 'Q' + total.toFixed(2);
+        var hayPrecioPorConfirmar = carrito.some(function(item) { return !tienePrecioNumerico(item.precio); });
+        document.getElementById('cartTotalPrice').textContent = hayPrecioPorConfirmar ? 'Por confirmar' : formatQ(total);
     }
 
     function enviarPedidoWhatsApp() {
@@ -984,7 +1581,10 @@
             mensaje += '• ' + item.nombre + ' x' + item.cantidad + ' - ' + item.precio + '\n';
         });
 
-        mensaje += '\nTotal estimado: Q' + total.toFixed(2);
+        var hayPrecioPorConfirmar = carrito.some(function(item) { return !tienePrecioNumerico(item.precio); });
+        mensaje += hayPrecioPorConfirmar
+            ? '\nTotal: por confirmar'
+            : '\nTotal estimado: ' + formatQ(total);
         mensaje += '\n\n¡Gracias! Espero su confirmación.';
 
         var url = 'https://wa.me/50231073256?text=' + encodeURIComponent(mensaje);
@@ -995,6 +1595,7 @@
         if (carrito.length === 0) return;
         if (confirm('¿Vaciar todo el carrito?')) {
             carrito = [];
+            showToast('Carrito vaciado', 'success');
             guardarCarrito();
             actualizarCarritoUI();
             mostrarCarrito();
@@ -1017,6 +1618,7 @@
     }
 
     function loadReviews() {
+        if (!db) return;
         db.ref('resenas').on('value', function(snapshot) {
             var data = snapshot.val();
             var carousel = document.getElementById('reviewsCarousel');
@@ -1025,10 +1627,12 @@
                 carousel.innerHTML = '<p style="text-align:center;color:var(--muted);padding:40px;width:100%;">Aún no hay reseñas. ¡Sé la primera en dejar la tuya!</p>';
                 return;
             }
-            var entries = Object.values(data);
-            entries.reverse();
+            var entries = Object.values(data).sort(function(a, b) {
+                return (b.fecha || 0) - (a.fecha || 0);
+            });
             entries.forEach(function(review) {
-                var stars = '★'.repeat(review.estrellas || 5) + '☆'.repeat(5 - (review.estrellas || 5));
+                var rating = Math.max(1, Math.min(5, Number(review.estrellas) || 5));
+                var stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
                 var card = document.createElement('div');
                 card.className = 'testimonial-card';
                 card.innerHTML = '<div class="testimonial-stars">' + stars + '</div>' +
@@ -1058,9 +1662,10 @@
             document.getElementById('reviewName').value = '';
             document.getElementById('reviewText').value = '';
             document.getElementById('reviewStars').value = '5';
-            alert('¡Gracias por tu reseña!');
+            showToast('¡Gracias por tu reseña!', 'success');
         }).catch(function(err) {
-            alert('Error al enviar: ' + err.message);
+            console.error('Error al enviar reseña:', err);
+            showToast('No se pudo enviar la reseña. Inténtalo de nuevo.', 'error');
         });
     }
 
@@ -1070,10 +1675,18 @@
         carousel.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
     }
 
+    var yearEl = document.getElementById('currentYear');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
     actualizarCarritoUI();
     loadProducts();
     loadReviews();
     loadClicks();
 </script>
+<noscript>
+        <div style="padding:30px;text-align:center;font-family:Arial,sans-serif;background:#fef1f5;color:#3d2233;">
+            Para ver TEMIRA correctamente necesitas activar JavaScript en tu navegador.
+        </div>
+    </noscript>
 </body>
 </html>
