@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a2638">
+  <meta name="description" content="Administra y exporta el catálogo de joyas TEMIRA.">
+  <title>Administrar catálogo | TEMIRA</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #392431;
+      --muted: #806b77;
+      --rose: #a63e6d;
+      --rose-dark: #79304f;
+      --paper: #fcf8fa;
+      --line: #eadde4;
+      --white: #fff;
+      --green: #2f7459;
+      --shadow: 0 14px 40px rgba(67, 33, 51, .08);
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .shell { max-width: 1240px; margin: auto; padding: 28px 24px 64px; }
+    .topline, .actions, .toolbar, .stats, .card-heading, .card-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .topline { margin-bottom: 30px; }
+    .brand { color: var(--rose-dark); font-family: Georgia, serif; font-size: 1.15rem; letter-spacing: .24em; text-decoration: none; }
+    .topline a { color: var(--muted); font-size: .88rem; text-decoration: none; }
+    .hero { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
+    .eyebrow { color: var(--rose); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 8px 0 5px; font-family: Georgia, serif; font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 400; }
+    .hero p, .note { max-width: 700px; margin: 0; color: var(--muted); line-height: 1.6; font-size: .92rem; }
+    .actions { justify-content: flex-end; flex-wrap: wrap; }
+    .button { min-height: 42px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 9px; background: var(--white); color: var(--ink); font-weight: 650; }
+    .button:hover { border-color: var(--rose); color: var(--rose-dark); }
+    .button.primary { background: var(--rose-dark); color: var(--white); border-color: var(--rose-dark); }
+    .button.primary:hover { background: #61263f; }
+    .button:disabled { opacity: .48; cursor: not-allowed; }
+    .status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .82rem; }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #d29d3c; }
+    .status.saved::before { background: var(--green); }
+    .status.error::before { background: #bb3d4c; }
+    .note { max-width: none; margin: 16px 0 22px; padding: 14px 16px; border: 1px solid #ead8e1; border-radius: 10px; background: #fff; font-size: .84rem; }
+    .note strong { color: var(--rose-dark); }
+    .stats { justify-content: flex-start; flex-wrap: wrap; margin: 22px 0; }
+    .stat { min-width: 150px; padding: 14px 17px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+    .stat strong { display: block; font-family: Georgia, serif; font-size: 1.5rem; font-weight: 400; }
+    .stat span { color: var(--muted); font-size: .76rem; }
+    .toolbar { justify-content: flex-start; flex-wrap: wrap; margin-bottom: 18px; }
+    .toolbar input, .toolbar select, .field input, .field select, .field textarea, .discount-input {
+      width: 100%; min-height: 42px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink);
+    }
+    .toolbar input { max-width: 360px; }
+    .toolbar select { width: auto; min-width: 170px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 18px; }
+    .product { overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: var(--white); box-shadow: 0 3px 14px rgba(67, 33, 51, .035); }
+    .photo { display: grid; place-items: center; aspect-ratio: 1.28; overflow: hidden; background: #f3e8ee; color: var(--muted); font-size: .82rem; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .product-body { padding: 15px; }
+    .card-heading { align-items: flex-start; }
+    .product h2 { margin: 0; font-family: Georgia, serif; font-size: 1.12rem; font-weight: 400; }
+    .category { flex: 0 0 auto; padding: 5px 8px; border-radius: 20px; background: #f8edf2; color: var(--rose-dark); font-size: .67rem; text-transform: capitalize; }
+    .meta { min-height: 48px; margin: 9px 0; color: var(--muted); font-size: .8rem; line-height: 1.5; }
+    .prices { display: flex; align-items: baseline; gap: 8px; min-height: 28px; }
+    .prices strong { font-size: 1rem; }
+    .prices del { color: #9c8792; font-size: .82rem; }
+    .sale-note { min-height: 18px; margin-top: 3px; color: var(--muted); font-size: .72rem; }
+    .sale-note.invalid { color: #a33b46; }
+    .discount { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px; margin: 13px 0; padding-top: 12px; border-top: 1px solid #f1e8ed; }
+    .discount label { color: var(--muted); font-size: .7rem; }
+    .discount-input { display: block; width: 88px; min-height: 38px; margin-top: 4px; padding: 7px; }
+    .discount .button { min-height: 38px; padding: 8px 10px; font-size: .76rem; }
+    .card-footer { justify-content: flex-start; }
+    .card-footer .button { flex: 1; min-height: 38px; padding: 8px; font-size: .76rem; }
+    .card-footer .delete { flex: 0 0 auto; color: #9b4251; }
+    .empty { grid-column: 1 / -1; padding: 50px 20px; border: 1px dashed #d9c6d0; border-radius: 12px; color: var(--muted); text-align: center; }
+    dialog { width: min(620px, calc(100% - 24px)); max-height: 92vh; padding: 0; overflow: auto; border: 0; border-radius: 14px; box-shadow: var(--shadow); color: var(--ink); }
+    dialog::backdrop { background: rgba(37, 22, 31, .54); }
+    .dialog-head, .dialog-body, .dialog-actions { padding: 18px 22px; }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .dialog-head h2 { margin: 0; font-family: Georgia, serif; font-size: 1.45rem; font-weight: 400; }
+    .close { border: 0; background: none; color: var(--muted); font-size: 1.6rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: grid; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: var(--muted); font-size: .77rem; font-weight: 650; }
+    .field textarea { min-height: 88px; resize: vertical; }
+    .field input[type="file"] { padding: 8px; }
+    .preview { width: 92px; height: 92px; object-fit: cover; border-radius: 8px; background: #f3e8ee; }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 9px; border-top: 1px solid var(--line); }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 4; max-width: min(420px, calc(100vw - 40px)); padding: 13px 16px; border-radius: 9px; background: #392431; color: #fff; box-shadow: var(--shadow); font-size: .86rem; }
+    .toast[hidden] { display: none; }
+    .print-only { display: none; }
+    @media (max-width: 780px) {
+      .shell { padding: 20px 14px 42px; }
+      .hero { align-items: flex-start; flex-direction: column; }
+      .actions { justify-content: flex-start; }
+      .topline { margin-bottom: 22px; }
+      .toolbar input { max-width: none; }
+    }
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .stats { display: grid; grid-template-columns: 1fr 1fr; }
+      .stat { min-width: 0; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff; color: #222; }
+      .shell { max-width: none; padding: 0; }
+      .topline, .actions, .note, .toolbar, .stats, .discount, .card-footer, .toast, dialog { display: none !important; }
+      .hero { display: block; margin: 0 0 14px; }
+      .hero h1 { font-size: 26pt; }
+      .hero p { font-size: 9pt; }
+      .print-only { display: block; margin: 4px 0 0; color: #806b77; font-size: 9pt; }
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .product { break-inside: avoid; box-shadow: none; border-color: #ddd; }
+      .photo { aspect-ratio: 1.35; }
+      .product-body { padding: 9px; }
+      .product h2 { font-size: 11pt; }
+      .meta { min-height: 0; margin: 5px 0; font-size: 8pt; }
+      .prices strong { font-size: 9pt; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topline">
+      <a class="brand" href="index.html">TEMIRA</a>
+      <a href="index.html">← Volver a la tienda</a>
+    </div>
+    <header class="hero">
+      <div>
+        <span class="eyebrow">Herramientas de tienda</span>
+        <h1>Administrar catálogo</h1>
+        <p>Organiza tus piezas, precios, medidas, imágenes y descuentos en un solo lugar.</p>
+        <p class="print-only">Joyería TEMIRA · Precios en quetzales (Q)</p>
+      </div>
+      <div class="actions">
+        <span id="status" class="status" role="status">Cargando catálogo…</span>
+        <button id="connectFolder" class="button" type="button">Conectar carpeta del proyecto</button>
+        <button id="saveCatalog" class="button primary" type="button" disabled>Guardar cambios</button>
+      </div>
+    </header>
+    <aside class="note">
+      <strong>Guardado seguro:</strong> este sitio estático no puede escribir en GitHub desde el navegador. Conecta la carpeta local del proyecto para guardar el archivo <code>catalogo.json</code> y las imágenes dentro de <code>assets/productos</code>; después, publica esos cambios en GitHub para actualizar la tienda en línea. No se usa almacenamiento local del navegador. Si el PDF no indica una rebaja, el control sugiere 10% editable; solo se aplica al pulsar el botón.
+    </aside>
+    <section class="stats" aria-label="Resumen del catálogo">
+      <div class="stat"><strong id="productCount">0</strong><span>productos en catálogo</span></div>
+      <div class="stat"><strong id="imageCount">0</strong><span>productos con imagen</span></div>
+      <div class="stat"><strong id="discountCount">0</strong><span>rebajas del PDF</span></div>
+    </section>
+    <section class="toolbar" aria-label="Buscar y filtrar">
+      <input id="search" type="search" placeholder="Buscar por nombre, medidas o descripción" aria-label="Buscar productos">
+      <select id="categoryFilter" aria-label="Filtrar por categoría">
+        <option value="">Todas las categorías</option>
+        <option value="aretes">Aretes</option>
+        <option value="dijes">Dijes</option>
+        <option value="cadenas">Cadenas</option>
+        <option value="anillos">Anillos</option>
+        <option value="pulceras">Pulseras</option>
+      </select>
+      <button id="addProduct" class="button primary" type="button">＋ Agregar producto</button>
+      <button id="exportPdf" class="button" type="button">Descargar catálogo PDF</button>
+      <button id="downloadJson" class="button" type="button">Descargar respaldo JSON</button>
+    </section>
+    <section id="products" class="grid" aria-live="polite"></section>
+  </main>
+
+  <dialog id="productDialog" aria-labelledby="dialogTitle">
+    <form id="productForm">
+      <div class="dialog-head">
+        <h2 id="dialogTitle">Producto</h2>
+        <button class="close" type="button" data-close-dialog aria-label="Cerrar">×</button>
+      </div>
+      <div class="dialog-body">
+        <div class="form-grid">
+          <div class="field full"><label for="name">Nombre *</label><input id="name" name="name" required maxlength="100"></div>
+          <div class="field"><label for="category">Categoría *</label><select id="category" name="category" required>
+            <option value="aretes">Aretes</option><option value="dijes">Dijes</option><option value="cadenas">Cadenas</option><option value="anillos">Anillos</option><option value="pulceras">Pulseras</option>
+          </select></div>
+          <div class="field"><label for="price">Precio en Q *</label><input id="price" name="price" type="number" min="0.01" step="0.01" required></div>
+          <div class="field"><label for="measurements">Medidas / tamaño</label><input id="measurements" name="measurements" maxlength="80" placeholder="Ej. 18 mm o talla 7"></div>
+          <div class="field"><label for="discount">Descuento (%)</label><input id="discount" name="discount" type="number" min="0" max="90" step="0.01" value="0"></div>
+          <div class="field full"><label for="description">Descripción</label><textarea id="description" name="description" maxlength="500"></textarea></div>
+          <div class="field full"><label for="image">Imagen (JPG, PNG o WebP; máximo 15 MB)</label><input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+            <img id="imagePreview" class="preview" alt="Vista previa de la imagen" hidden>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button class="button" type="button" data-close-dialog>Cancelar</button>
+        <button class="button primary" type="submit">Guardar producto</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script>
+    'use strict';
+    const categoryNames = { aretes: 'Aretes', dijes: 'Dijes', cadenas: 'Cadenas', anillos: 'Anillos', pulceras: 'Pulseras' };
+    const sourceFile = 'catalogo.json';
+    let products = [];
+    let directoryHandle = null;
+    let origin = 'Nombre del producto.pdf';
+    let dirty = false;
+    let editingId = null;
+    let appliedDiscounts = new Set();
+    const pendingImages = new Map();
+    const pendingPreviews = new Map();
+    const elements = {
+      status: document.getElementById('status'),
+      grid: document.getElementById('products'),
+      dialog: document.getElementById('productDialog'),
+      form: document.getElementById('productForm'),
+      toast: document.getElementById('toast'),
+      imagePreview: document.getElementById('imagePreview')
+    };
+
+    function money(value) {
+      return 'Q' + Number(value || 0).toLocaleString('es-GT', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function cleanProduct(product, index) {
+      return {
+        id: String(product.id || 'producto-' + (index + 1)),
+        nombre: String(product.nombre || ''),
+        categoria: categoryNames[product.categoria] ? product.categoria : 'aretes',
+        descripcion: String(product.descripcion || ''),
+        medidas: String(product.medidas || ''),
+        precio: Math.max(0, Number(product.precio) || 0),
+        rebajaCatalogo: product.rebajaCatalogo == null ? null : Number(product.rebajaCatalogo),
+        descuentoPorcentaje: Math.max(0, Math.min(90, Number(product.descuentoPorcentaje) || 0)),
+        imagen: typeof product.imagen === 'string' ? product.imagen : ''
+      };
+    }
+
+    function setStatus(message, state) {
+      elements.status.textContent = message;
+      elements.status.className = 'status' + (state ? ' ' + state : '');
+    }
+
+    function showToast(message) {
+      elements.toast.textContent = message;
+      elements.toast.hidden = false;
+      window.clearTimeout(showToast.timeout);
+      showToast.timeout = window.setTimeout(function() { elements.toast.hidden = true; }, 3600);
+    }
+
+    function markDirty() {
+      dirty = true;
+      document.getElementById('saveCatalog').disabled = !directoryHandle;
+      setStatus(directoryHandle ? 'Hay cambios sin guardar' : 'Conecta la carpeta para guardar', '');
+    }
+
+    function discountedPrice(product, percent) {
+      return Math.round((Number(product.precio) * (1 - percent / 100) + Number.EPSILON) * 100) / 100;
+    }
+
+    function allowedImagePath(path) {
+      return typeof path === 'string' && /^assets\/productos\/[a-zA-Z0-9._-]+$/.test(path) && !path.includes('..');
+    }
+
+    function makeButton(label, className, handler) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'button' + (className ? ' ' + className : '');
+      button.textContent = label;
+      button.addEventListener('click', handler);
+      return button;
+    }
+
+    function render() {
+      const query = document.getElementById('search').value.trim().toLocaleLowerCase('es');
+      const category = document.getElementById('categoryFilter').value;
+      const filtered = products.filter(function(product) {
+        const searchable = [product.nombre, product.descripcion, product.medidas, categoryNames[product.categoria]].join(' ').toLocaleLowerCase('es');
+        return (!category || product.categoria === category) && (!query || searchable.includes(query));
+      });
+      elements.grid.replaceChildren();
+      if (!filtered.length) {
+        const empty = document.createElement('p');
+        empty.className = 'empty';
+        empty.textContent = products.length ? 'No hay productos que coincidan con la búsqueda.' : 'No hay productos cargados todavía. Conecta una carpeta con catalogo.json o agrega una pieza nueva.';
+        elements.grid.appendChild(empty);
+      }
+      filtered.forEach(function(product) { elements.grid.appendChild(renderProduct(product)); });
+      document.getElementById('productCount').textContent = String(products.length);
+      document.getElementById('imageCount').textContent = String(products.filter(function(p) { return p.imagen || pendingImages.has(p.id); }).length);
+      document.getElementById('discountCount').textContent = String(products.filter(function(p) {
+        return p.rebajaCatalogo != null && p.rebajaCatalogo < p.precio;
+      }).length);
+    }
+
+    function renderProduct(product) {
+      const card = document.createElement('article');
+      card.className = 'product';
+      const photo = document.createElement('div');
+      photo.className = 'photo';
+      const imageSource = pendingPreviews.get(product.id) || (allowedImagePath(product.imagen) ? product.imagen : '');
+      if (imageSource) {
+        const image = document.createElement('img');
+        image.src = imageSource;
+        image.alt = product.nombre;
+        image.loading = 'lazy';
+        image.addEventListener('error', function() { photo.textContent = 'Imagen no disponible'; });
+        photo.appendChild(image);
+      } else {
+        photo.textContent = 'Sin imagen disponible en el PDF';
+      }
+
+      const body = document.createElement('div');
+      body.className = 'product-body';
+      const heading = document.createElement('div');
+      heading.className = 'card-heading';
+      const name = document.createElement('h2');
+      name.textContent = product.nombre;
+      const category = document.createElement('span');
+      category.className = 'category';
+      category.textContent = categoryNames[product.categoria] || product.categoria;
+      heading.append(name, category);
+
+      const meta = document.createElement('p');
+      meta.className = 'meta';
+      meta.textContent = [product.medidas, product.descripcion].filter(Boolean).join(' · ') || 'Sin descripción ni medidas registradas';
+      const prices = document.createElement('div');
+      prices.className = 'prices';
+      const regular = document.createElement('strong');
+      regular.textContent = money(product.precio);
+      const sale = document.createElement('del');
+      const isApplied = appliedDiscounts.has(product.id);
+      if (isApplied) {
+        regular.textContent = money(discountedPrice(product, product.descuentoPorcentaje));
+        sale.textContent = money(product.precio);
+        prices.append(sale, regular);
+      } else {
+        prices.appendChild(regular);
+      }
+      const saleNote = document.createElement('div');
+      saleNote.className = 'sale-note';
+      if (product.rebajaCatalogo != null) {
+        saleNote.textContent = product.rebajaCatalogo < product.precio
+          ? 'Rebaja indicada en el PDF: ' + money(product.rebajaCatalogo)
+          : 'El PDF indica ' + money(product.rebajaCatalogo) + ' como rebaja, pero supera el precio base.';
+        if (product.rebajaCatalogo >= product.precio) saleNote.classList.add('invalid');
+      } else {
+        saleNote.textContent = 'Sin precio de rebaja en el PDF.';
+      }
+
+      const discountRow = document.createElement('div');
+      discountRow.className = 'discount';
+      const discountLabel = document.createElement('label');
+      discountLabel.textContent = 'Descuento a aplicar (%)';
+      const discountInput = document.createElement('input');
+      discountInput.className = 'discount-input';
+      discountInput.type = 'number';
+      discountInput.min = '0.01';
+      discountInput.max = '90';
+      discountInput.step = '0.01';
+      discountInput.value = String(product.descuentoPorcentaje || 10);
+      discountInput.setAttribute('aria-label', 'Descuento para ' + product.nombre);
+      discountLabel.appendChild(discountInput);
+      const discountButton = makeButton(isApplied ? 'Quitar descuento' : 'Aplicar descuento', '', function() {
+        const value = Number(discountInput.value);
+        if (!Number.isFinite(value) || value <= 0 || value > 90) {
+          showToast('Indica un descuento entre 0.01% y 90%.');
+          discountInput.focus();
+          return;
+        }
+        product.descuentoPorcentaje = value;
+        if (appliedDiscounts.has(product.id)) appliedDiscounts.delete(product.id);
+        else appliedDiscounts.add(product.id);
+        markDirty();
+        render();
+      });
+      discountRow.append(discountLabel, discountButton);
+      discountInput.addEventListener('input', function() {
+        product.descuentoPorcentaje = Number(discountInput.value) || 0;
+        markDirty();
+        if (appliedDiscounts.has(product.id)) {
+          regular.textContent = money(discountedPrice(product, product.descuentoPorcentaje));
+        }
+      });
+
+      const footer = document.createElement('div');
+      footer.className = 'card-footer';
+      footer.append(
+        makeButton('Editar', '', function() { openEditor(product); }),
+        makeButton('Eliminar', 'delete', function() {
+          if (!window.confirm('¿Eliminar "' + product.nombre + '" del catálogo? El cambio se aplicará cuando guardes.')) return;
+          products = products.filter(function(item) { return item.id !== product.id; });
+          pendingImages.delete(product.id);
+          pendingPreviews.delete(product.id);
+          appliedDiscounts.delete(product.id);
+          markDirty();
+          render();
+        })
+      );
+      body.append(heading, meta, prices, saleNote, discountRow, footer);
+      card.append(photo, body);
+      return card;
+    }
+
+    function slugify(text) {
+      return text.toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'joya';
+    }
+
+    function openEditor(product) {
+      editingId = product ? product.id : null;
+      document.getElementById('dialogTitle').textContent = product ? 'Editar producto' : 'Agregar producto';
+      elements.form.elements.name.value = product ? product.nombre : '';
+      elements.form.elements.category.value = product ? product.categoria : 'aretes';
+      elements.form.elements.price.value = product ? product.precio : '';
+      elements.form.elements.measurements.value = product ? product.medidas : '';
+      elements.form.elements.discount.value = product ? product.descuentoPorcentaje : 0;
+      elements.form.elements.description.value = product ? product.descripcion : '';
+      elements.form.elements.image.value = '';
+      const previewSource = product && (pendingPreviews.get(product.id) || (allowedImagePath(product.imagen) ? product.imagen : ''));
+      elements.imagePreview.hidden = !previewSource;
+      elements.imagePreview.src = previewSource || '';
+      elements.dialog.showModal();
+      elements.form.elements.name.focus();
+    }
+
+    async function optimizeImage(file) {
+      if (!file || file.size > 15 * 1024 * 1024) throw new Error('La imagen debe pesar 15 MB o menos.');
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) throw new Error('Elige una imagen JPG, PNG o WebP.');
+      if (!('createImageBitmap' in window)) throw new Error('Este navegador no permite optimizar la imagen. Usa una versión reciente de Chrome o Edge.');
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, 1400 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      const context = canvas.getContext('2d');
+      if (!context) throw new Error('No se pudo procesar la imagen.');
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close();
+      const blob = await new Promise(function(resolve) { canvas.toBlob(resolve, 'image/webp', 0.88); });
+      if (!blob) throw new Error('No se pudo convertir la imagen a WebP.');
+      return blob;
+    }
+
+    elements.form.addEventListener('submit', async function(event) {
+      event.preventDefault();
+      const form = elements.form.elements;
+      const name = form.name.value.trim();
+      const price = Number(form.price.value);
+      const discount = Number(form.discount.value) || 0;
+      if (!name || !Number.isFinite(price) || price <= 0 || discount < 0 || discount > 90) {
+        showToast('Revisa el nombre, precio y descuento antes de guardar.');
+        return;
+      }
+      const file = form.image.files[0];
+      let imageBlob = null;
+      try {
+        if (file) imageBlob = await optimizeImage(file);
+      } catch (error) {
+        showToast(error.message);
+        return;
+      }
+      let product = products.find(function(item) { return item.id === editingId; });
+      if (!product) {
+        const baseId = slugify(name);
+        let id = baseId;
+        let suffix = 2;
+        while (products.some(function(item) { return item.id === id; })) id = baseId + '-' + suffix++;
+        product = { id, nombre: '', categoria: 'aretes', descripcion: '', medidas: '', precio: 0, rebajaCatalogo: null, descuentoPorcentaje: 0, imagen: '' };
+        products.push(product);
+      }
+      Object.assign(product, {
+        nombre: name,
+        categoria: form.category.value,
+        precio: Math.round(price * 100) / 100,
+        medidas: form.measurements.value.trim(),
+        descuentoPorcentaje: discount,
+        descripcion: form.description.value.trim()
+      });
+      if (imageBlob) {
+        product.imagen = 'assets/productos/' + slugify(product.id) + '-' + Date.now() + '.webp';
+        pendingImages.set(product.id, imageBlob);
+        const previewUrl = URL.createObjectURL(imageBlob);
+        const oldPreview = pendingPreviews.get(product.id);
+        if (oldPreview && oldPreview.startsWith('blob:')) URL.revokeObjectURL(oldPreview);
+        pendingPreviews.set(product.id, previewUrl);
+      }
+      markDirty();
+      elements.dialog.close();
+      render();
+      showToast('Producto actualizado. Guarda los cambios en la carpeta del proyecto.');
+    });
+
+    async function connectFolder() {
+      if (!('showDirectoryPicker' in window)) {
+        showToast('Para guardar directamente en una carpeta usa Chrome o Edge actualizado en una página HTTPS.');
+        return;
+      }
+      try {
+        const handle = await window.showDirectoryPicker({ id: 'temira-catalog', mode: 'readwrite' });
+        const file = await handle.getFileHandle(sourceFile);
+        const parsed = JSON.parse(await (await file.getFile()).text());
+        if (!parsed || !Array.isArray(parsed.productos)) throw new Error('El archivo catalogo.json no contiene una lista de productos válida.');
+        directoryHandle = handle;
+        origin = String(parsed.origen || origin);
+        products = parsed.productos.map(cleanProduct);
+        appliedDiscounts.clear();
+        dirty = false;
+        document.getElementById('saveCatalog').disabled = false;
+        setStatus('Carpeta conectada · ' + products.length + ' productos', 'saved');
+        render();
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+        console.error('No se pudo conectar la carpeta del catálogo:', error);
+        showToast(error.message || 'No se pudo abrir la carpeta del proyecto.');
+      }
+    }
+
+    function serializedCatalog() {
+      return {
+        version: 1,
+        origen: origin,
+        moneda: 'GTQ',
+        productos: products.map(function(product) {
+          return {
+            id: product.id,
+            nombre: product.nombre,
+            categoria: product.categoria,
+            descripcion: product.descripcion,
+            medidas: product.medidas,
+            precio: product.precio,
+            rebajaCatalogo: product.rebajaCatalogo,
+            descuentoPorcentaje: product.descuentoPorcentaje,
+            imagen: product.imagen
+          };
+        })
+      };
+    }
+
+    async function saveCatalog() {
+      if (!directoryHandle) {
+        showToast('Conecta la carpeta del proyecto antes de guardar.');
+        return;
+      }
+      try {
+        let permission = await directoryHandle.queryPermission({ mode: 'readwrite' });
+        if (permission !== 'granted') permission = await directoryHandle.requestPermission({ mode: 'readwrite' });
+        if (permission !== 'granted') throw new Error('El navegador no concedió permiso para escribir en esa carpeta.');
+        const assets = await directoryHandle.getDirectoryHandle('assets', { create: true });
+        const imageDirectory = await assets.getDirectoryHandle('productos', { create: true });
+        for (const product of products) {
+          const blob = pendingImages.get(product.id);
+          if (!blob) continue;
+          if (!allowedImagePath(product.imagen)) throw new Error('La ruta de imagen no es válida para ' + product.nombre + '.');
+          const filename = product.imagen.slice('assets/productos/'.length);
+          const imageFile = await imageDirectory.getFileHandle(filename, { create: true });
+          const imageWriter = await imageFile.createWritable();
+          await imageWriter.write(blob);
+          await imageWriter.close();
+        }
+        const jsonFile = await directoryHandle.getFileHandle(sourceFile, { create: true });
+        const writer = await jsonFile.createWritable();
+        await writer.write(JSON.stringify(serializedCatalog(), null, 2) + '\n');
+        await writer.close();
+        pendingImages.clear();
+        pendingPreviews.forEach(function(url) { if (url.startsWith('blob:')) URL.revokeObjectURL(url); });
+        pendingPreviews.clear();
+        dirty = false;
+        setStatus('Guardado en la carpeta del proyecto', 'saved');
+        document.getElementById('saveCatalog').disabled = false;
+        render();
+        showToast('Catálogo e imágenes guardados en la carpeta seleccionada.');
+      } catch (error) {
+        console.error('No se pudo guardar el catálogo:', error);
+        setStatus('No se pudo guardar', 'error');
+        showToast(error.message || 'Ocurrió un error al guardar. Tus cambios siguen abiertos; inténtalo otra vez.');
+      }
+    }
+
+    function downloadJson() {
+      if (pendingImages.size) {
+        showToast('Conecta la carpeta del proyecto para guardar también las imágenes seleccionadas.');
+        return;
+      }
+      const blob = new Blob([JSON.stringify(serializedCatalog(), null, 2) + '\n'], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = sourceFile;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    async function exportPdf() {
+      const search = document.getElementById('search');
+      const filter = document.getElementById('categoryFilter');
+      const previousSearch = search.value;
+      const previousFilter = filter.value;
+      search.value = '';
+      filter.value = '';
+      render();
+      const images = Array.from(elements.grid.querySelectorAll('img'));
+      images.forEach(function(image) { image.loading = 'eager'; });
+      await Promise.all(images.map(function(image) {
+        return image.decode().catch(function() {});
+      }));
+      window.print();
+      search.value = previousSearch;
+      filter.value = previousFilter;
+      render();
+    }
+
+    document.getElementById('connectFolder').addEventListener('click', connectFolder);
+    document.getElementById('saveCatalog').addEventListener('click', saveCatalog);
+    document.getElementById('downloadJson').addEventListener('click', downloadJson);
+    document.getElementById('exportPdf').addEventListener('click', exportPdf);
+    document.getElementById('addProduct').addEventListener('click', function() { openEditor(null); });
+    document.getElementById('search').addEventListener('input', render);
+    document.getElementById('categoryFilter').addEventListener('change', render);
+    document.querySelectorAll('[data-close-dialog]').forEach(function(button) {
+      button.addEventListener('click', function() { elements.dialog.close(); });
+    });
+    document.getElementById('image').addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      elements.imagePreview.src = url;
+      elements.imagePreview.hidden = false;
+    });
+    window.addEventListener('beforeunload', function(event) {
+      if (!dirty) return;
+      event.preventDefault();
+      event.returnValue = '';
+    });
+
+    fetch(sourceFile, { cache: 'no-store' }).then(function(response) {
+      if (!response.ok) throw new Error('No se pudo leer catalogo.json (' + response.status + ').');
+      return response.json();
+    }).then(function(catalog) {
+      if (!catalog || !Array.isArray(catalog.productos)) throw new Error('catalogo.json no contiene productos válidos.');
+      origin = String(catalog.origen || origin);
+      products = catalog.productos.map(cleanProduct);
+      setStatus(products.length + ' productos · conecta la carpeta para guardar', '');
+      render();
+    }).catch(function(error) {
+      console.error('No se pudo cargar el catálogo:', error);
+      setStatus('No se pudo cargar catalogo.json', 'error');
+      showToast('Abre esta página desde el sitio publicado o conecta una carpeta que contenga catalogo.json.');
+    });
+  </script>
+</body>
+</html>

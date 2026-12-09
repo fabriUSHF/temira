@@ -1032,7 +1032,10 @@
             --shadow-sm: 0 6px 20px rgba(106,45,77,.06);
             --shadow-md: 0 16px 42px rgba(106,45,77,.1);
             --shadow-lg: 0 26px 70px rgba(61,34,51,.15);
+            --focus: rgba(236,72,153,.28);
         }
+        ::selection { background: var(--pink-300); color: var(--dark); }
+        :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
         html { scroll-padding-top: 100px; }
         body {
             background: var(--bg);
@@ -1066,6 +1069,13 @@
         .nav-logo-icon { border-radius: 8px; }
         .nav-links { gap: clamp(16px, 2.4vw, 34px); }
         .nav-links a { font-size: .68rem; letter-spacing: 1.5px; }
+        .trust-icon { color: var(--pink-600); background: var(--pink-50); }
+        .card-img { background: var(--pink-50); }
+        .card:hover { border-color: rgba(236,72,153,.25); }
+        .badge-mini-rebaja { background: var(--pink-deep); }
+        .badge-mini-oferta { background: #e11d48; }
+        .badge-mini-popular { background: #f59e0b; }
+        .toast { background: rgba(61,34,51,.94); }
         .nav-icons { gap: 22px; }
         .wishlist-nav-btn {
             width: 30px;
@@ -1512,7 +1522,7 @@
             .hero-showcase-frame { inset: 0 27px 18px 30px; }
             .hero-feature-card { right: 0; }
             .category-section { padding: 50px 20px 46px; }
-            .category-rail { grid-template-columns: repeat(6,105px); gap: 12px; }
+            .category-rail { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px 12px; }
             .trust-grid { grid-template-columns: 1fr; max-width: 430px; }
             .trust-item { padding: 11px 0; }
             .main-container { padding: 62px 18px 60px; }
@@ -1520,7 +1530,7 @@
             .catalog-heading h2 { font-size: 2.1rem; }
             .catalog-heading p { max-width: 260px; line-height: 1.6; }
             .catalog-contact { display: none; }
-            .controls-bar { top: 58px; grid-template-columns: minmax(0,1fr) auto; gap: 9px; padding: 10px 0; background: rgba(254,241,245,.97); }
+            .controls-bar { display: grid; top: 62px; grid-template-columns: minmax(0,1fr) auto; gap: 9px; padding: 10px 0; background: rgba(254,241,245,.97); }
             .search-wrap { grid-column: 1 / -1; grid-row: 1; }
             .search-wrap input { min-height: 44px; font-size: 16px; }
             .categories-main { grid-column: 1 / -1; grid-row: 2; }
@@ -1532,8 +1542,8 @@
             .grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 12px; }
             .card-img { aspect-ratio: 1/1.12; }
             .card-info { padding-top: 11px; }
-            .favorite-card-btn { opacity: 1; transform: none; width: 33px; height: 33px; }
-            .card-cart-btn { opacity: 1; transform: none; width: 34px; height: 34px; }
+            .favorite-card-btn { top: auto; bottom: 10px; left: 10px; opacity: 1; transform: none; width: 33px; height: 33px; }
+            .card-cart-btn { top: auto; right: 10px; bottom: 10px; opacity: 1; transform: none; width: 34px; height: 34px; }
             .card-details-btn { margin-top: 9px; padding: 9px 5px; font-size: .54rem; }
             .gift-banner { margin: 0 18px 65px; padding: 24px; grid-template-columns: 1fr; gap: 16px; }
             .gift-banner-mark { display: none; }
@@ -1548,11 +1558,18 @@
             .footer-premium { padding-top: 56px; }
         }
         @media (max-width: 380px) {
-            .announcement-bar { font-size: .46rem; }
+            .announcement-bar {
+                padding: 6px 12px;
+                flex-wrap: wrap;
+                gap: 3px 8px;
+                font-size: .46rem;
+                line-height: 1.3;
+                text-align: center;
+            }
             .nav-logo { font-size: 1rem !important; letter-spacing: .2em !important; }
             .hero { padding-left: 17px; padding-right: 17px; }
             .hero-showcase { min-height: 310px; }
-            .category-rail { grid-template-columns: repeat(6,92px); }
+            .category-rail { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px 9px; }
             .main-container { padding-left: 12px; padding-right: 12px; }
             .grid { gap: 16px 9px; }
             .card-info h3 { font-size: .77rem; }
@@ -1753,7 +1770,7 @@
                 <a href="https://www.facebook.com/share/1cYbxuC8rR/" target="_blank" rel="noopener noreferrer" class="footer-social-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
             </div>
         </div>
-        <div class="footer-col"><h3>Navegación</h3><a href="#">Inicio</a><a href="#productos">Colección</a><a href="#testimonios">Reseñas</a><a href="https://wa.me/50231073256" target="_blank" rel="noopener noreferrer">Contacto</a></div>
+        <div class="footer-col"><h3>Navegación</h3><a href="#">Inicio</a><a href="#productos">Colección</a><a href="#testimonios">Reseñas</a><a href="admin.html">Administrar catálogo</a><a href="https://wa.me/50231073256" target="_blank" rel="noopener noreferrer">Contacto</a></div>
         <div class="footer-col"><h3>Categorías</h3><a href="#productos" onclick="filterSelection('aretes')">Aretes</a><a href="#productos" onclick="filterSelection('dijes')">Dijes</a><a href="#productos" onclick="filterSelection('cadenas')">Cadenas</a><a href="#productos" onclick="filterSelection('anillos')">Anillos</a><a href="#productos" onclick="filterSelection('pulceras')">Pulseras</a><a href="#productos" onclick="filterSelection('juegos')">Juegos</a></div>
         <div class="footer-col"><h3>Contacto</h3><p>WhatsApp: +502 3107 3256</p><p>Atención: Lunes a Sábado</p><p>Guatemala, Centroamérica</p></div>
     </div>
@@ -2116,29 +2133,43 @@
     }
 
     function loadProducts() {
-        db.ref('tienda').on('value', function(snapshot) {
-            var data = snapshot.val();
-            productos = [];
-            if (data) {
-                for (var key in data) {
-                    productos.push({
-                        id: key, nombre: data[key].nombre, categoria: data[key].categoria,
-                        descripcion: data[key].descripcion, precio: data[key].precio,
-                        imagen: data[key].imagen, mensaje: data[key].mensaje,
-                        oferta: data[key].oferta, rebaja: data[key].rebaja,
-                        agotado: data[key].agotado, nuevo: data[key].nuevo,
-                        fechaCreacion: data[key].fechaCreacion
-                    });
-                }
+        fetch('catalogo.json', { cache: 'no-store' }).then(function(response) {
+            if (!response.ok) throw new Error('No se pudo leer catalogo.json (' + response.status + ').');
+            return response.json();
+        }).then(function(catalog) {
+            if (!catalog || !Array.isArray(catalog.productos)) {
+                throw new Error('catalogo.json no contiene una lista de productos válida.');
             }
+            productos = catalog.productos.map(function(item, index) {
+                var price = Number(item.precio);
+                var discount = Math.max(0, Math.min(90, Number(item.descuentoPorcentaje) || 0));
+                var catalogSale = Number(item.rebajaCatalogo);
+                var sale = Number.isFinite(catalogSale) && catalogSale > 0 && catalogSale < price
+                    ? catalogSale
+                    : (discount > 0 ? Math.round((price * (1 - discount / 100) + Number.EPSILON) * 100) / 100 : 0);
+                var details = [item.descripcion, item.medidas ? 'Medidas: ' + item.medidas : ''].filter(Boolean).join(' · ');
+                return {
+                    id: String(item.id || 'producto-' + index),
+                    nombre: item.nombre || 'Producto TEMIRA',
+                    categoria: item.categoria || 'aretes',
+                    descripcion: details,
+                    precio: price > 0 ? formatQ(price) : '',
+                    imagen: item.imagen || '',
+                    mensaje: item.nombre || 'producto TEMIRA',
+                    oferta: '',
+                    rebaja: sale ? formatQ(sale) : '',
+                    agotado: false,
+                    nuevo: false
+                };
+            });
             renderHeroFeature();
             renderCategoryShowcase();
             applyFilters();
-        }, function(error) {
-            console.error('Error cargando productos:', error);
+        }).catch(function(error) {
+            console.error('Error cargando el catálogo local:', error);
             productos = [];
             renderFilteredProducts([]);
-            showToast('No se pudo cargar el catálogo.', 'error');
+            showToast('No se pudo cargar catalogo.json. Abre la tienda desde el servidor del proyecto.', 'error');
         });
     }
 
