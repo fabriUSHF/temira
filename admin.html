@@ -202,10 +202,12 @@
   </dialog>
   <div id="toast" class="toast" role="status" hidden></div>
 
+  <script src="catalogo.js"></script>
   <script>
     'use strict';
     const categoryNames = { aretes: 'Aretes', dijes: 'Dijes', cadenas: 'Cadenas', anillos: 'Anillos', pulceras: 'Pulseras' };
     const sourceFile = 'catalogo.json';
+    const scriptFile = 'catalogo.js';
     let products = [];
     let directoryHandle = null;
     let origin = 'Nombre del producto.pdf';
@@ -567,6 +569,10 @@
         const writer = await jsonFile.createWritable();
         await writer.write(JSON.stringify(serializedCatalog(), null, 2) + '\n');
         await writer.close();
+        const script = await directoryHandle.getFileHandle(scriptFile, { create: true });
+        const scriptWriter = await script.createWritable();
+        await scriptWriter.write('window.TEMIRA_CATALOG = ' + JSON.stringify(serializedCatalog(), null, 2) + ';\n');
+        await scriptWriter.close();
         pendingImages.clear();
         pendingPreviews.forEach(function(url) { if (url.startsWith('blob:')) URL.revokeObjectURL(url); });
         pendingPreviews.clear();
@@ -637,20 +643,32 @@
       event.returnValue = '';
     });
 
-    fetch(sourceFile, { cache: 'no-store' }).then(function(response) {
-      if (!response.ok) throw new Error('No se pudo leer catalogo.json (' + response.status + ').');
-      return response.json();
-    }).then(function(catalog) {
+    function loadCatalog(catalog) {
       if (!catalog || !Array.isArray(catalog.productos)) throw new Error('catalogo.json no contiene productos válidos.');
       origin = String(catalog.origen || origin);
       products = catalog.productos.map(cleanProduct);
       setStatus(products.length + ' productos · conecta la carpeta para guardar', '');
       render();
-    }).catch(function(error) {
+    }
+
+    function reportCatalogError(error) {
       console.error('No se pudo cargar el catálogo:', error);
       setStatus('No se pudo cargar catalogo.json', 'error');
       showToast('Abre esta página desde el sitio publicado o conecta una carpeta que contenga catalogo.json.');
-    });
+    }
+
+    if (window.TEMIRA_CATALOG) {
+      try {
+        loadCatalog(window.TEMIRA_CATALOG);
+      } catch (error) {
+        reportCatalogError(error);
+      }
+    } else {
+      fetch(sourceFile, { cache: 'no-store' }).then(function(response) {
+        if (!response.ok) throw new Error('No se pudo leer catalogo.json (' + response.status + ').');
+        return response.json();
+      }).then(loadCatalog).catch(reportCatalogError);
+    }
   </script>
 </body>
 </html>

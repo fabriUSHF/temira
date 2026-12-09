@@ -1812,6 +1812,7 @@
 </div>
 <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></button>
 
+<script src="catalogo.js"></script>
 <script>
     var firebaseConfig = {
         apiKey: "AIzaSyD9tCLAH5bh_7u0UNEvX37ECpWm_NJo6Wk",
@@ -2133,12 +2134,10 @@
     }
 
     function loadProducts() {
-        fetch('catalogo.json', { cache: 'no-store' }).then(function(response) {
-            if (!response.ok) throw new Error('No se pudo leer catalogo.json (' + response.status + ').');
-            return response.json();
-        }).then(function(catalog) {
+        try {
+            var catalog = window.TEMIRA_CATALOG;
             if (!catalog || !Array.isArray(catalog.productos)) {
-                throw new Error('catalogo.json no contiene una lista de productos válida.');
+                throw new Error('catalogo.js no contiene una lista de productos válida.');
             }
             productos = catalog.productos.map(function(item, index) {
                 var price = Number(item.precio);
@@ -2165,12 +2164,12 @@
             renderHeroFeature();
             renderCategoryShowcase();
             applyFilters();
-        }).catch(function(error) {
+        } catch (error) {
             console.error('Error cargando el catálogo local:', error);
             productos = [];
             renderFilteredProducts([]);
-            showToast('No se pudo cargar catalogo.json. Abre la tienda desde el servidor del proyecto.', 'error');
-        });
+            showToast('No se pudo cargar el catálogo. Comprueba catalogo.js.', 'error');
+        }
     }
 
     function loadClicks() {
