@@ -1042,13 +1042,30 @@ function loadClicks() {
     });
 }
 function loadReviews() {
+    if (!db) return;
     db.ref('resenas').on('value', function(snapshot) {
-        var data = snapshot.val() || {};
-        var reviews = [];
-        for (var k in data) if (data[k] && (data[k].name || data[k].text)) reviews.push(data[k]);
-        reviews.sort(function(a, b){ return (b.timestamp || 0) - (a.timestamp || 0); });
-        renderReviews(reviews);
-    }, function() { renderReviews([]); });
+        var data = snapshot.val();
+        var carousel = document.getElementById('reviewsCarousel');
+        if (!carousel) return;
+        carousel.innerHTML = '';
+        if (!data) {
+            carousel.innerHTML = '<p style="text-align:center;color:var(--muted);padding:40px;width:100%;">Aún no hay reseñas. ¡Sé la primera en dejar la tuya!</p>';
+            return;
+        }
+        var entries = Object.values(data).sort(function(a, b) {
+            return (b.fecha || 0) - (a.fecha || 0);
+        });
+        entries.forEach(function(review) {
+            var rating = Math.max(1, Math.min(5, Number(review.estrellas) || 5));
+            var stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+            var card = document.createElement('div');
+            card.className = 'testimonial-card';
+            card.innerHTML = '<div class="testimonial-stars">' + stars + '</div>' +
+                '<p class="testimonial-text">"' + escapeHtml(review.texto || '') + '"</p>' +
+                '<p class="testimonial-author">' + escapeHtml(review.nombre || 'Anónimo') + '</p>';
+            carousel.appendChild(card);
+        });
+    });
 }
 
 /* ---------- Categorías ---------- */
@@ -1523,7 +1540,6 @@ function toggleModalFavorite() {
     var isFav = wishlist.indexOf(currentModalId) !== -1;
     btn.classList.toggle('is-favorite', isFav);
     btn.textContent = isFav ? '♥ Guardado en favoritos' : '♡ Guardar en favoritos';
-    var cardFav = document.querySelector('.favorite-card-btn[data-id="' + currentModalId + '"]');
     document.querySelectorAll('.card').forEach(function(card) {
         if (card.getAttribute('data-id') === currentModalId) {
             var f = card.querySelector('.favorite-card-btn');
@@ -1570,49 +1586,35 @@ function toggleSocials() {
 }
 
 /* ---------- Reseñas ---------- */
-function renderReviews(reviews) {
-    var car = document.getElementById('reviewsCarousel');
-    if (!car) return;
-    car.innerHTML = '';
-    if (reviews.length === 0) {
-        var d = document.createElement('div');
-        d.className = 'testimonial-card';
-        d.style.textAlign = 'center';
-        d.innerHTML = '<div class="testimonial-stars">★★★★★</div><p class="testimonial-text" style="color:var(--muted);">Sé la primera en dejar una reseña 💖</p><div class="testimonial-author">TEMIRA</div>';
-        car.appendChild(d);
-        return;
-    }
-    reviews.forEach(function(r) {
-        var card = document.createElement('div');
-        card.className = 'testimonial-card';
-        var s = document.createElement('div');
-        s.className = 'testimonial-stars';
-        var n = parseInt(r.stars, 10) || 5;
-        if (n < 1) n = 1; if (n > 5) n = 5;
-        s.textContent = '★'.repeat(n) + '☆'.repeat(5 - n);
-        card.appendChild(s);
-        var t = document.createElement('p');
-        t.className = 'testimonial-text';
-        t.textContent = r.text || '';
-        card.appendChild(t);
-        var a = document.createElement('div');
-        a.className = 'testimonial-author';
-        a.textContent = r.name || 'Anónimo';
-        card.appendChild(a);
-        car.appendChild(card);
-    });
-}
 function submitReview(e) {
     e.preventDefault();
-    var name = document.getElementById('reviewName').value.trim();
-    var stars = document.getElementById('reviewStars').value;
-    var text = document.getElementById('reviewText').value.trim();
-    if (!name || !stars || !text) return;
+    var nombre = document.getElementById('reviewName').value.trim();
+    var estrellas = parseInt(document.getElementById('reviewStars').value);
+    var texto = document.getElementById('reviewText').value.trim();
     var btn = e.target.querySelector('button[type="submit"]');
+
+    if (!nombre || !texto) { alert('Por favor completa todos los campos'); return; }
+
     if (btn) { btn.disabled = true; btn.textContent = 'Enviando...'; }
-    db.ref('resenas').push({ name: name, stars: stars, text: text, timestamp: Date.now() })
-        .then(function(){ showToast('¡Gracias por tu reseña!'); e.target.reset(); if (btn){ btn.disabled=false; btn.textContent='Enviar reseña'; } })
-        .catch(function(){ showToast('No se pudo enviar la reseña', 'error'); if (btn){ btn.disabled=false; btn.textContent='Enviar reseña'; } });
+
+    firebase.auth().signInAnonymously().then(function() {
+        return db.ref('resenas').push({
+            nombre: nombre,
+            estrellas: estrellas,
+            texto: texto,
+            fecha: Date.now()
+        });
+    }).then(function() {
+        document.getElementById('reviewName').value = '';
+        document.getElementById('reviewText').value = '';
+        document.getElementById('reviewStars').value = '5';
+        showToast('¡Gracias por tu reseña!', 'success');
+        if (btn) { btn.disabled = false; btn.textContent = 'Enviar reseña'; }
+    }).catch(function(err) {
+        console.error('Error al enviar reseña:', err);
+        showToast('No se pudo enviar la reseña. Inténtalo de nuevo.', 'error');
+        if (btn) { btn.disabled = false; btn.textContent = 'Enviar reseña'; }
+    });
 }
 function scrollCarousel(dir) {
     var car = document.getElementById('reviewsCarousel');
@@ -1681,3 +1683,4 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 </body>
 </html>
+```[cite: 1, 2]
