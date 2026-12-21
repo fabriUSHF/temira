@@ -377,6 +377,21 @@
       "precio": "Q90.00",
       "rebaja": "",
       "popular": false
+    },
+    {
+      "id": "28",
+      "nombre": "1",
+      "mensaje": "1",
+      "descripcion": "vghvhg",
+      "precio": "Q3546.00",
+      "rebaja": "",
+      "oferta": "",
+      "categoria": "aretes",
+      "imagen": "img/17115f35-df6a-4f32-82b1-848fc546fa5c.webp",
+      "agotado": false,
+      "nuevo": true,
+      "popular": false,
+      "fechaCreacion": 1797893255277
     }
   ],
   "resenas": [
@@ -443,5 +458,6 @@
       "nombre": "Marta",
       "texto": "Buena experiencia"
     }
-  ]
+  ],
+  "ultimoId": 28
 }
