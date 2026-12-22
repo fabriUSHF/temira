@@ -137,10 +137,8 @@ body:has(#p-inicio:not([hidden]))::before { content: ''; position: absolute; ins
 .chat-pie { display: flex; border-top: 1px solid var(--linea); padding: 6px 8px 6px 14px; } .chat-pie input { flex: 1; min-width: 0; border: none; padding: 10px; font-size: 1rem; } .chat-pie button { width: 44px; height: 44px; display: grid; place-items: center; color: #0f7a3d; } .chat-pie svg { width: 24px; }
 
 /* Asistente */
-.consulta-boton { position: fixed; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 60; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(145deg, #ec5f97, var(--acento) 55%, #8f1148); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(190,24,93,0.38), inset 0 0 0 1.5px rgba(255,255,255,0.35); transition: transform 0.2s; }
-.consulta-boton:hover { transform: scale(1.06); } .consulta-boton svg { width: 34px; height: 34px; }
-.consulta-boton span { position: absolute; right: calc(100% + 10px); padding: 6px 14px; border-radius: 100px; background: #fff; color: var(--vino); font-size: 0.8rem; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.12); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
-.consulta-boton:hover span, .consulta-boton:focus-visible span { opacity: 1; } .consulta-boton[aria-expanded="true"] span { opacity: 0; }
+.consulta-boton { position: fixed; right: 20px; bottom: max(20px, env(safe-area-inset-bottom)); z-index: 60; width: 60px; height: 60px; border-radius: 50%; background: var(--vino); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0,0,0,0.22); transition: transform 0.2s; }
+.consulta-boton:hover { transform: scale(1.06); } .consulta-boton svg { width: 28px; height: 28px; }
 .chat-consulta { left: auto; right: 20px; width: min(390px, calc(100vw - 32px)); height: min(560px, calc(100dvh - 130px)); display: flex; flex-direction: column; } .chat-consulta .chat-cabeza { background: var(--acento); }
 .consulta-mensajes { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
 .burbuja { max-width: 88%; padding: 10px 15px; font-size: 0.88rem; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; background: var(--rosa-50); border-radius: 4px 14px 14px 14px; align-self: flex-start; } .burbuja-yo { align-self: flex-end; background: var(--vino); color: #fff; border-radius: 14px 14px 4px 14px; }
