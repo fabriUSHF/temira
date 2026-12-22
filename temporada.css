@@ -1,0 +1,53 @@
+/* Decoración de temporada: colores y dibujos según data-temporada en <html> */
+[data-temporada="navidad"] { --d-guirnalda: url(temporada/navidad-guirnalda.svg); --d-adorno: url(temporada/navidad-adorno.svg); --d-esquina: url(temporada/navidad-esquina.svg); --d-pie: url(temporada/navidad-pie.svg); --d-sello: url(temporada/navidad-sello.svg);
+    --rosa-50: #f1f6f2; --rosa-100: #dcebe1; --rosa-300: #b5d3c1; --acento: #a81229; --acento-f: #a81229; --vino: #174a33; --tinta: #1d3529; --suave: #4d6457; --linea: #d3e0d7; --degradado: linear-gradient(115deg, #bcd9c8, #e6efe8 55%, #efc9c9); }
+[data-temporada="valentin"] { --d-guirnalda: url(temporada/valentin-guirnalda.svg); --d-adorno: url(temporada/valentin-adorno.svg); --d-esquina: url(temporada/valentin-esquina.svg); --d-pie: url(temporada/valentin-pie.svg); --d-sello: url(temporada/valentin-sello.svg);
+    --rosa-100: #fbd3db; --acento: #b3143a; --acento-f: #b3143a; --vino: #6d0f2c; --tinta: #4a1024; --suave: #7d4555; --degradado: linear-gradient(115deg, #ffc9d4, #ffecef 55%, #f9b0c1); }
+[data-temporada="madre"] { --d-guirnalda: url(temporada/madre-guirnalda.svg); --d-adorno: url(temporada/madre-adorno.svg); --d-esquina: url(temporada/madre-esquina.svg); --d-pie: url(temporada/madre-pie.svg); --d-sello: url(temporada/madre-sello.svg);
+    --rosa-50: #fdf4f1; --acento: #a5336a; --acento-f: #a5336a; --vino: #56305a; --tinta: #43294a; --suave: #6d5570; --degradado: linear-gradient(115deg, #fbd9e1, #fdf5ea 55%, #dbe8cf); }
+[data-temporada="halloween"] { color-scheme: dark; --d-guirnalda: url(temporada/halloween-guirnalda.svg); --d-adorno: url(temporada/halloween-adorno.svg); --d-esquina: url(temporada/halloween-esquina.svg); --d-pie: url(temporada/halloween-pie.svg); --d-sello: url(temporada/halloween-sello.svg);
+    --papel: #22152d; --rosa-50: #2e1e3b; --rosa-100: #3a274a; --rosa-300: #523968; --acento: #ff9a52; --acento-f: #963509; --vino: #b8430f; --tinta: #f3e9f7; --suave: #c5b1d1; --linea: #46325a; --borde: #7a6190; --estrella: #ffb347; --verde: #5fd08c; --degradado: linear-gradient(160deg, #120a1a, #24143a 55%, #43200f); }
+[data-temporada="halloween"] .favorite-card-btn { background: rgba(34,21,45,0.9); }
+[data-temporada="halloween"] .cart-overlay, [data-temporada="halloween"] .product-modal { background: rgba(8,4,12,0.72); }
+[data-temporada="halloween"] .portada img, [data-temporada="halloween"] .coleccion img { filter: brightness(0.82); }
+[data-temporada="halloween"] .red-tt .red-icono { background: #000; }
+[data-temporada="halloween"] .logo img, [data-temporada="halloween"] .chat-cuerpo img { filter: brightness(0) invert(1); }
+
+/* Guirnalda bajo el menú */
+[data-temporada] main { position: relative; }
+[data-temporada] main::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 92px; z-index: 3; pointer-events: none; clip-path: inset(0 0 2px); background: var(--d-guirnalda) center top / auto 100% repeat-x; }
+[data-temporada] .encabezado:not(.encabezado-ig) { padding-top: 112px; }
+
+/* Saludo y adorno de los títulos */
+.saludo { text-align: center; font-family: var(--titulo); font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 600; color: var(--acento); padding: 44px 24px 0; line-height: 1.2; }
+.saludo::after, [data-temporada] .encabezado h1::after { content: ''; display: block; width: 240px; height: 30px; margin: 12px auto 0; background: var(--d-sello) center / contain no-repeat; }
+[data-temporada] .lema { padding-top: 20px; }
+
+/* Adorno en los arcos y esquinas de las colecciones */
+[data-temporada] .arco { position: relative; overflow: visible; } [data-temporada] .arco img { border-radius: inherit; }
+[data-temporada] .arco::after { content: ''; position: absolute; bottom: -18px; width: 52%; aspect-ratio: 220 / 170; background: var(--d-adorno) center / contain no-repeat; pointer-events: none; }
+[data-temporada] #bloque1 .arco::after { right: -9%; } [data-temporada] #bloque2 .arco::after { left: -9%; transform: scaleX(-1); }
+[data-temporada] .coleccion::after { content: ''; position: absolute; top: 0; right: 0; width: 150px; height: 125px; background: var(--d-esquina) right top / contain no-repeat; pointer-events: none; }
+
+[data-temporada] .coleccion-texto { padding-left: 16px; }
+
+/* Escena al final de la página */
+[data-temporada] .pie { padding-bottom: 0; }
+[data-temporada] .pie::after { content: ''; display: block; height: 190px; margin: 10px -24px 0; clip-path: inset(2px 0 0); background: var(--d-pie) center bottom / auto 100% repeat-x; }
+
+/* Lo que cae, siempre detrás del contenido */
+.cae { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.cae i { position: absolute; top: -50px; min-width: 1em; height: 1em; font-style: normal; line-height: 1; color: #fff; background: center / contain no-repeat; animation: caer linear infinite; }
+@keyframes caer { to { transform: translate3d(var(--drift, 0), calc(100vh + 100px), 0) rotate(360deg); } }
+[data-temporada="halloween"] .cae i { animation-name: flotar; }
+@keyframes flotar { 0% { transform: rotate(-12deg); } 25% { transform: translate3d(var(--drift, 0), calc(25vh + 25px), 0) rotate(12deg); } 50% { transform: translate3d(0, calc(50vh + 50px), 0) rotate(-12deg); } 75% { transform: translate3d(var(--drift, 0), calc(75vh + 75px), 0) rotate(12deg); } 100% { transform: translate3d(0, calc(100vh + 100px), 0) rotate(-12deg); } }
+
+@media (max-width: 760px) {
+    [data-temporada] main::before { height: 60px; }
+    [data-temporada] .encabezado:not(.encabezado-ig) { padding-top: 78px; }
+    .saludo { padding-top: 30px; }
+    [data-temporada] .arco::after { width: 62%; bottom: -12px; } [data-temporada] #bloque1 .arco::after { right: -6%; } [data-temporada] #bloque2 .arco::after { left: -6%; }
+    [data-temporada] .coleccion::after { width: 96px; height: 80px; }
+    [data-temporada] .pie::after { height: 150px; }
+}
+@media (prefers-reduced-motion: reduce) { .cae { display: none; } }

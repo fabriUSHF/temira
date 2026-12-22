@@ -1,22 +1,20 @@
-/* Música de fondo: navideña del 1 de diciembre al 1 de enero, la normal el resto del año.
+/* Música de fondo: cada temporada tiene su canción y, si no la tiene, suena la del resto del año.
    Se define en el panel con un MP3 o un enlace de YouTube; si hay los dos, suena el MP3. */
-function esNavidad(ms) {
-    var d = new Date((ms || Date.now()) - 6 * 3600000);   // Guatemala: UTC-6 todo el año
-    return d.getUTCMonth() === 11 || (d.getUTCMonth() === 0 && d.getUTCDate() === 1);
-}
 function idYoutube(url) {
     var m = String(url || '').match(/^https?:\/\/(?:(?:www|m|music)\.)?(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})(?![\w-])/);
     return m ? m[1] : '';
 }
-function elegirMusica(c, ms) {
-    var campo = esNavidad(ms) ? 'musicaNavidad' : 'musica';
-    var mp3 = archivo(c[campo]), yt = idYoutube(c[campo + 'Youtube']);
-    return mp3 ? { mp3: mp3 } : yt ? { youtube: yt } : null;
+function elegirMusica(c, cual) {
+    function de(campo) {
+        var mp3 = archivo(c[campo]), yt = idYoutube(c[campo + 'Youtube']);
+        return mp3 ? { mp3: mp3 } : yt ? { youtube: yt } : null;
+    }
+    return (cual && de(TEMPORADAS[cual].musica)) || de('musica');
 }
 var musica = null, sonido = null, cajaYoutube = null, musicaIniciada = false;
 function prepararMusica() {
     pararMusica(); sonido = null;
-    musica = elegirMusica(contenido);
+    musica = elegirMusica(contenido, temporadaActual);
     document.getElementById('musicaBoton').hidden = !musica;
     if (!musica) return;
     if (musica.mp3) { sonido = new Audio(); sonido.preload = 'none'; sonido.loop = true; sonido.volume = 0.35; sonido.src = musica.mp3; sonido.onplay = sonido.onpause = pintarMusica; }

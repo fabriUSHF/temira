@@ -619,37 +619,6 @@ document.addEventListener('keydown', function(e) {
     else if (!document.getElementById('consulta').hidden) toggleConsulta();
 });
 
-/* =========================================================
-   COPOS DE NIEVE — del 1 de diciembre al 1 de enero
-   Sin banner, sin cambios de layout. Se retiran solos al
-   terminar la temporada (hora de Guatemala).
-   ========================================================= */
-function initChristmasSnow() {
-    if (!esNavidad()) return;
-    if (document.getElementById('snowflakesContainer')) return;
-
-    var container = document.createElement('div');
-    container.className = 'snowflakes-container';
-    container.id = 'snowflakesContainer';
-    document.body.appendChild(container);
-
-    var flakes = ['❄', '❅', '❆', '✻', '✼', '❉'];
-    var count = window.innerWidth < 768 ? 32 : 60;
-
-    for (var i = 0; i < count; i++) {
-        var f = document.createElement('div');
-        f.className = 'snowflake';
-        f.textContent = flakes[Math.floor(Math.random() * flakes.length)];
-        f.style.left = (Math.random() * 100) + '%';
-        f.style.fontSize = (Math.random() * 14 + 12) + 'px';
-        f.style.animationDuration = (Math.random() * 8 + 7) + 's';
-        f.style.animationDelay = (Math.random() * -12) + 's';
-        f.style.opacity = (Math.random() * 0.25 + 0.75).toFixed(2);
-        f.style.setProperty('--drift', ((Math.random() * 80) - 40) + 'px');
-        container.appendChild(f);
-    }
-}
-
 /* ---------- Eventos (sin JavaScript dentro del HTML) ---------- */
 var acciones = {
     toggleCart: toggleCart, toggleChat: toggleChat, toggleConsulta: function(){ toggleConsulta(); }, alternarMusica: alternarMusica, verMas: verMas, enviarPedidoWhatsApp: enviarPedidoWhatsApp, vaciarCarrito: vaciarCarrito,
@@ -680,7 +649,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var y = document.getElementById('currentYear');
     if (y) y.textContent = new Date().getFullYear();
 
-    initChristmasSnow();
+    decorar();
 
     conectarEventos();
     mostrarPagina(true);
