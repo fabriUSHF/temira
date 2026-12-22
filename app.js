@@ -75,7 +75,7 @@ function cargarDatos() {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
     }).then(function(data) {
-        productos = data.productos || [];
+        productos = (data.productos || []).map(dosFotos);
         sincronizarCarrito();
         contenido = data.contenido || {};
         listo = true;
@@ -102,6 +102,11 @@ function sincronizarCarrito() {
     actualizarCarritoUI();
     mostrarCarrito();
     if (carrito.length < antes) showToast('Quitamos del carrito piezas que ya no están disponibles.');
+}
+/* Si solo hay una foto (la 1 o la 2), esa es la principal y no hay cambio de imagen. */
+function dosFotos(p) {
+    var una = p.imagen || p.imagen2 || '', dos = p.imagen && p.imagen2 && p.imagen2 !== p.imagen ? p.imagen2 : '';
+    return Object.assign({}, p, { imagen: una, imagen2: dos });
 }
 function precioDe(p) {
     return String(p.rebaja || '').trim() || String(p.precio || '').trim() || 'Consultar';
@@ -312,6 +317,11 @@ function tarjeta(p) {
     var img = crear('img'); img.src = p.imagen; img.alt = p.nombre || ''; img.loading = 'lazy';
     img.onerror = function(){ handleImgError(this); };
     foto.appendChild(img);
+    if (p.imagen2) {
+        var img2 = crear('img', 'segunda'); img2.src = p.imagen2; img2.alt = ''; img2.loading = 'lazy';
+        img2.onerror = function(){ this.remove(); };
+        foto.appendChild(img2);
+    }
     foto.onclick = function(){ openProductModal(p.id); };
     var marca = p.agotado ? 'Agotado' : tiene(p.oferta) ? p.oferta : tiene(p.rebaja) ? 'Rebaja' : esNuevo(p) ? 'Nuevo' : p.popular ? 'Popular' : '';
     if (marca) foto.appendChild(crear('span', 'marca', marca));
@@ -338,6 +348,25 @@ function tarjeta(p) {
     }
     return card;
 }
+
+/* En el celular la segunda foto aparece mientras el dedo pasa sobre la pieza */
+var fotoTocada = null, relojFoto;
+function tocarFoto(e) {
+    var t = e.touches[0], n = t && document.elementFromPoint(t.clientX, t.clientY), f = n && n.closest ? n.closest('.card-img') : null;
+    clearTimeout(relojFoto);
+    if (f === fotoTocada) return;
+    if (fotoTocada) fotoTocada.classList.remove('ver-segunda');
+    if (f) f.classList.add('ver-segunda');
+    fotoTocada = f;
+}
+function soltarFoto() {
+    clearTimeout(relojFoto);
+    relojFoto = setTimeout(function(){ if (fotoTocada) fotoTocada.classList.remove('ver-segunda'); fotoTocada = null; }, 1200);
+}
+document.addEventListener('touchstart', tocarFoto, { passive: true });
+document.addEventListener('touchmove', tocarFoto, { passive: true });
+document.addEventListener('touchend', soltarFoto, { passive: true });
+document.addEventListener('touchcancel', soltarFoto, { passive: true });
 
 /* ---------- Favoritos ---------- */
 function saveWishlist() {
@@ -478,6 +507,17 @@ function openProductModal(id) {
     if (!p) return;
     currentModalId = id;
     document.getElementById('modalImage').src = p.imagen || '';
+    var minis = document.getElementById('modalFotos');
+    minis.innerHTML = ''; minis.hidden = !p.imagen2;
+    if (p.imagen2) [p.imagen, p.imagen2].forEach(function(src, n) {
+        var b = crear('button'), i = crear('img'); b.type = 'button'; i.src = src; i.alt = '';
+        b.setAttribute('aria-label', 'Ver foto ' + (n + 1)); b.setAttribute('aria-pressed', String(!n));
+        b.appendChild(i); minis.appendChild(b);
+        b.onmouseenter = b.onclick = function() {
+            document.getElementById('modalImage').src = src;
+            minis.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+        };
+    });
     document.getElementById('modalImage').alt = p.nombre || '';
     document.getElementById('modalCategory').textContent = (filterNames[p.categoria] || p.categoria || 'PIEZA').toUpperCase();
     document.getElementById('modalName').textContent = p.nombre || '';
