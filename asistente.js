@@ -1,7 +1,7 @@
 /* TEMIRA — Asistente de consultas.
    Responde con los datos reales del catálogo. Si IA_URL tiene una dirección, las preguntas
    abiertas y las recomendaciones pasan primero por la IA; si falla, responde este archivo. */
-var IA_URL = '';
+var IA_URL = 'https://temira-ia.temira-joyeria.workers.dev';
 var historial = [];
 
 var TIPOS = {
