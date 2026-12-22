@@ -144,7 +144,7 @@ function pintarBloque(caja, titulo, texto, imagen, vTitulo, vTexto, vImagen) {
     img.parentElement.hidden = !src;
     if (src) img.src = src;
     var c = document.getElementById(caja);
-    var hayTexto = !!(vTitulo || vTexto) || caja === 'bloqueContacto';
+    var hayTexto = !!(vTitulo || vTexto);
     c.querySelector('.bloque-texto').hidden = !hayTexto;
     c.classList.toggle('bloque-solo', !src || !hayTexto);
     c.hidden = !src && !hayTexto;
@@ -159,9 +159,10 @@ function pintarContenido() {
     document.getElementById('lema').textContent = c.lema || 'TEMIRA';
     pintarBloque('bloque1', 'titulo1', 'texto1', 'imagen1', c.titulo1, c.texto1, c.imagen1);
     pintarBloque('bloque2', 'titulo2', 'texto2', 'imagen2', c.titulo2, c.texto2, c.imagen2);
-    pintarBloque('bloqueContacto', 'contactoTitulo', 'contactoTexto', 'contactoImagen', c.contactoTitulo || 'Contacto', c.contactoTexto, c.contactoImagen);
     var caja = document.getElementById('videoCaja'), v = archivo(c.video);
     caja.innerHTML = ''; caja.hidden = !v;
+    var tv = document.getElementById('videoTitulo');
+    tv.textContent = c.videoTitulo || ''; tv.hidden = !v || !c.videoTitulo;
     if (v) {
         var el = crear('video');
         el.controls = true; el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'metadata'; el.src = v;
@@ -199,8 +200,8 @@ window.addEventListener('message', function(e) {
 });
 
 /* ---------- Apartados: cada uno se muestra por separado ---------- */
-var PAGINAS = { inicio: 'Joyería en Plata 925', catalogo: 'Catálogo', contacto: 'Contacto', resenas: 'Reseñas', redes: 'Redes sociales' };
-var ANTIGUAS = { productos: 'catalogo', categorias: 'catalogo', testimonios: 'resenas' };
+var PAGINAS = { inicio: 'Joyería en Plata 925', catalogo: 'Catálogo', resenas: 'Reseñas', redes: 'Redes sociales' };
+var ANTIGUAS = { productos: 'catalogo', categorias: 'catalogo', testimonios: 'resenas', contacto: 'inicio' };
 var paginaActual = 'inicio';
 function mostrarPagina(primera) {
     var partes = location.hash.slice(1).split('/');
@@ -271,7 +272,7 @@ function applyFilters() {
             if (!foto) return;
             usadas.push(foto.id);
             var a = crear('a', 'coleccion'); a.href = '#catalogo/' + f;
-            var img = crear('img'); img.src = foto.imagen; img.alt = ''; img.loading = 'lazy';
+            var img = crear('img'); img.src = archivo(contenido['cat_' + f]) || foto.imagen; img.alt = ''; img.loading = 'lazy';
             var t = crear('span', 'coleccion-texto');
             t.appendChild(crear('strong', '', filterNames[f]));
             t.appendChild(crear('span', '', items.length + (items.length === 1 ? ' pieza' : ' piezas')));
@@ -540,6 +541,7 @@ function toggleModalFavorite() {
 /* ---------- Mini chat ---------- */
 function toggleChat() {
     var chat = document.getElementById('chat'), b = document.getElementById('chatBoton');
+    if (chat.hidden && !document.getElementById('consulta').hidden) toggleConsulta();
     chat.hidden = !chat.hidden;
     b.setAttribute('aria-expanded', String(!chat.hidden));
     b.setAttribute('aria-label', chat.hidden ? 'Abrir chat de WhatsApp' : 'Cerrar chat');
@@ -572,6 +574,7 @@ document.addEventListener('keydown', function(e) {
     if (currentModalId) closeProductModal();
     else if (document.getElementById('cartPanel').classList.contains('active')) toggleCart();
     else if (!document.getElementById('chat').hidden) toggleChat();
+    else if (!document.getElementById('consulta').hidden) toggleConsulta();
 });
 
 /* =========================================================
@@ -607,7 +610,7 @@ function initChristmasSnow() {
 
 /* ---------- Eventos (sin JavaScript dentro del HTML) ---------- */
 var acciones = {
-    toggleCart: toggleCart, toggleChat: toggleChat, verMas: verMas, enviarPedidoWhatsApp: enviarPedidoWhatsApp, vaciarCarrito: vaciarCarrito,
+    toggleCart: toggleCart, toggleChat: toggleChat, toggleConsulta: function(){ toggleConsulta(); }, verMas: verMas, enviarPedidoWhatsApp: enviarPedidoWhatsApp, vaciarCarrito: vaciarCarrito,
     addModalProductToCart: addModalProductToCart, toggleModalFavorite: toggleModalFavorite,
     detener: function(x, e) { e.stopPropagation(); },
     closeProductModal: function(x, e) { closeProductModal(x ? e : undefined); }
@@ -625,6 +628,7 @@ function conectarEventos() {
     document.getElementById('searchInput').addEventListener('input', debouncedApplyFilters);
     document.getElementById('reviewForm').addEventListener('submit', submitReview);
     document.getElementById('chatForm').addEventListener('submit', enviarChat);
+    document.getElementById('consultaForm').addEventListener('submit', enviarConsulta);
     document.getElementById('saltar').addEventListener('click', function(e){ e.preventDefault(); document.getElementById('contenido').focus(); });
     window.addEventListener('hashchange', mostrarPagina);
 }
