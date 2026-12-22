@@ -163,10 +163,9 @@ body::before { content: ''; position: absolute; inset: 0; z-index: -2; backgroun
 
 .toast-container { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); z-index: 90; display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 180px); } .toast { background: var(--vino); color: #fff; padding: 12px 22px; border-radius: 12px; font-size: 0.85rem; transition: 0.25s; } .toast.error { background: #a11226; }
 
-/* Música: YouTube exige que su reproductor se vea (mínimo 200 x 200) */
+/* Música de fondo */
 .icono .sonando { display: none; } .icono[aria-pressed="true"] .sonando { display: block; } .icono[aria-pressed="true"] .callada { display: none; }
-.musica-youtube { position: fixed; left: 20px; bottom: 94px; z-index: 55; width: 220px; background: var(--vino); border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(61,34,51,0.25); }
-.musica-youtube div { display: flex; align-items: center; justify-content: space-between; padding-left: 14px; color: #fff; font-size: 0.8rem; } .musica-youtube button { width: 40px; height: 36px; } .musica-youtube iframe { width: 220px; height: 200px; border: 0; }
+.musica-youtube { position: fixed; left: 0; bottom: 0; z-index: -3; width: 220px; height: 200px; border: 0; opacity: 0; pointer-events: none; }
 
 /* Copos de diciembre */
 .snowflakes-container { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }

@@ -60,19 +60,29 @@ function pintarMusica() {
     var b = document.getElementById('musicaBoton');
     b.setAttribute('aria-pressed', String(musicaSuena()));
 }
+/* YouTube suena de fondo, sin verse, y se repite */
+var YT = 'https://www.youtube-nocookie.com';
 function abrirYoutube(id) {
-    cajaYoutube = crear('div', 'musica-youtube');
-    var barra = crear('div'), cerrar = crear('button', '', '✕'), f = crear('iframe');
-    cerrar.type = 'button'; cerrar.setAttribute('aria-label', 'Detener la música'); cerrar.onclick = alternarMusica;
-    barra.append(crear('span', '', 'Música'), cerrar);
-    f.title = 'Música de YouTube'; f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin';
-    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&loop=1&playlist=' + id + '&playsinline=1&rel=0';
-    cajaYoutube.append(barra, f);
-    document.body.appendChild(cajaYoutube);
+    var f = cajaYoutube = crear('iframe', 'musica-youtube');
+    f.title = 'Música de fondo'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true');
+    f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.onload = function(){ if (f.contentWindow) f.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', YT); };
+    f.src = YT + '/embed/' + id + '?autoplay=1&loop=1&playlist=' + id + '&playsinline=1&controls=0&disablekb=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
+    document.body.appendChild(f);
 }
+function ordenYoutube(func, args) {
+    if (cajaYoutube) cajaYoutube.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), YT);
+}
+window.addEventListener('message', function(e) {
+    if (e.origin !== YT || !cajaYoutube || e.source !== cajaYoutube.contentWindow) return;
+    var d; try { d = JSON.parse(e.data); } catch (x) { return; }
+    if (d.event === 'onReady') { ordenYoutube('setVolume', [35]); ordenYoutube('playVideo'); }
+    else if (d.event === 'onError') pararMusica();   // video borrado o que no permite usarse en otras páginas
+});
 /* Al salir de la pestaña se pausa y al volver continúa */
 var pausadaPorOcultar = false;
 document.addEventListener('visibilitychange', function() {
+    if (cajaYoutube) return ordenYoutube(document.hidden ? 'pauseVideo' : 'playVideo');
     if (!sonido) return;
     if (document.hidden) { pausadaPorOcultar = !sonido.paused; sonido.pause(); }
     else if (pausadaPorOcultar) { pausadaPorOcultar = false; sonido.play().catch(function(){}); }
