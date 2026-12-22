@@ -140,7 +140,7 @@ function crear(tag, clase, texto) {
     if (texto != null) n.textContent = texto;
     return n;
 }
-function archivo(v) { return /^(img|video)\/[\w.-]+$/.test(v || '') ? v : ''; }
+function archivo(v) { return /^(img|video|audio)\/[\w.-]+$/.test(v || '') ? v : ''; }
 function pintarBloque(caja, titulo, texto, imagen, vTitulo, vTexto, vImagen) {
     document.getElementById(titulo).textContent = vTitulo || '';
     document.getElementById(titulo).hidden = !vTitulo;
@@ -172,9 +172,11 @@ function pintarContenido() {
         var el = crear('video');
         el.controls = true; el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'metadata'; el.src = v;
         el.setAttribute('aria-label', 'Video de TEMIRA');
+        el.onvolumechange = el.onplay = function(){ if (!el.muted && !el.paused) pararMusica(); };   // que no suenen los dos
         caja.appendChild(el);
         moverVideo();
     }
+    prepararMusica();
 }
 function moverVideo() {
     var v = document.querySelector('#videoCaja video');
@@ -618,12 +620,12 @@ document.addEventListener('keydown', function(e) {
 });
 
 /* =========================================================
-   COPOS DE NIEVE — solo del 1 al 31 de diciembre
+   COPOS DE NIEVE — del 1 de diciembre al 1 de enero
    Sin banner, sin cambios de layout. Se retiran solos al
-   terminar diciembre (recarga en enero = sin copos).
+   terminar la temporada (hora de Guatemala).
    ========================================================= */
 function initChristmasSnow() {
-    if (new Date().getMonth() !== 11) return; // 11 = diciembre
+    if (!esNavidad()) return;
     if (document.getElementById('snowflakesContainer')) return;
 
     var container = document.createElement('div');
@@ -639,10 +641,10 @@ function initChristmasSnow() {
         f.className = 'snowflake';
         f.textContent = flakes[Math.floor(Math.random() * flakes.length)];
         f.style.left = (Math.random() * 100) + '%';
-        f.style.fontSize = (Math.random() * 14 + 8) + 'px';
+        f.style.fontSize = (Math.random() * 14 + 12) + 'px';
         f.style.animationDuration = (Math.random() * 8 + 7) + 's';
         f.style.animationDelay = (Math.random() * -12) + 's';
-        f.style.opacity = (Math.random() * 0.5 + 0.4).toFixed(2);
+        f.style.opacity = (Math.random() * 0.25 + 0.75).toFixed(2);
         f.style.setProperty('--drift', ((Math.random() * 80) - 40) + 'px');
         container.appendChild(f);
     }
@@ -650,7 +652,7 @@ function initChristmasSnow() {
 
 /* ---------- Eventos (sin JavaScript dentro del HTML) ---------- */
 var acciones = {
-    toggleCart: toggleCart, toggleChat: toggleChat, toggleConsulta: function(){ toggleConsulta(); }, verMas: verMas, enviarPedidoWhatsApp: enviarPedidoWhatsApp, vaciarCarrito: vaciarCarrito,
+    toggleCart: toggleCart, toggleChat: toggleChat, toggleConsulta: function(){ toggleConsulta(); }, alternarMusica: alternarMusica, verMas: verMas, enviarPedidoWhatsApp: enviarPedidoWhatsApp, vaciarCarrito: vaciarCarrito,
     addModalProductToCart: addModalProductToCart, toggleModalFavorite: toggleModalFavorite,
     detener: function(x, e) { e.stopPropagation(); },
     closeProductModal: function(x, e) { closeProductModal(x ? e : undefined); }
