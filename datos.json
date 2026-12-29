@@ -459,13 +459,14 @@
     "imagen2": "img/producto-14.webp",
     "video": "",
     "instagramPost": "https://www.instagram.com/p/DbopkRKuqMZ/?evlk=czVsbW50dXlzaGxs",
-    "musicaYoutube": "https://youtu.be/gXeH7VyA59s?si=RWuxOJ9krI2wT_ba",
+    "musicaYoutube": "",
     "musicaNavidadYoutube": "https://youtu.be/6eIIU6_YhBM?si=dYvOrbk3z0bCP683",
     "musicaValentinYoutube": "",
     "musicaHalloweenYoutube": "",
     "musicaMadreYoutube": "",
     "musicaMadre": "audio/eb53ac8e-0c2a-47b4-98d8-fec02a1e639b.mp3",
     "musicaValentin": "audio/54192a8c-09f0-498e-92f4-b1feacf74150.mp3",
-    "musicaHalloween": "audio/bd837e57-33f2-4b72-bb45-05c99ebbe8da.mp3"
+    "musicaHalloween": "audio/bd837e57-33f2-4b72-bb45-05c99ebbe8da.mp3",
+    "musica": "audio/90a11cc7-513a-42e9-bc83-a8c2b41c7e66.mp3"
   }
 }
