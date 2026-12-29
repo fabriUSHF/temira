@@ -462,9 +462,10 @@
     "musicaYoutube": "https://youtu.be/gXeH7VyA59s?si=RWuxOJ9krI2wT_ba",
     "musicaNavidadYoutube": "https://youtu.be/6eIIU6_YhBM?si=dYvOrbk3z0bCP683",
     "musicaValentinYoutube": "",
-    "musicaHalloweenYoutube": "https://youtu.be/_qtYtoMJHNc?si=JdOfIC0IYIBEw2wI",
+    "musicaHalloweenYoutube": "",
     "musicaMadreYoutube": "",
     "musicaMadre": "audio/eb53ac8e-0c2a-47b4-98d8-fec02a1e639b.mp3",
-    "musicaValentin": "audio/54192a8c-09f0-498e-92f4-b1feacf74150.mp3"
+    "musicaValentin": "audio/54192a8c-09f0-498e-92f4-b1feacf74150.mp3",
+    "musicaHalloween": "audio/bd837e57-33f2-4b72-bb45-05c99ebbe8da.mp3"
   }
 }
